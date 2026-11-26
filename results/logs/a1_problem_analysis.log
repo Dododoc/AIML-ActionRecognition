@@ -1,0 +1,18 @@
+class        vids  frames  det%  full%  kept% clips
+Squat           8    3693  89.0   81.7   79.6     8
+JumpSquat       9    4096  78.9   68.2   62.9    14
+JumpingJack     7    4588  78.9   64.4   65.0    10
+Lunge           9    4809  86.4   64.5   60.0    10
+
+per-clip means:
+  accel_raw                25.054
+  bone_cv_raw               9.344
+  lowest_foot_raw_mean     -0.724
+  clamp_frames_pct         16.725
+  clamp_heel_pct           16.255
+  clamp_depth_cm            0.801
+  outlier_frames_pct       10.666
+  outlier_samples_pct       1.389
+  L/R swapped frames: 38  clips with swaps: 7
+  total dropped frames (no detection): 2892 / 17186
+saved D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\results\figures\p0_curation_timeline.png

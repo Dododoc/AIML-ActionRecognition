@@ -1,0 +1,35 @@
+# class, youtube_id, url  (raw videos are not uploaded; download with yt-dlp into data/raw_videos/<class>/<id>.mp4)
+Squat, 2PIPADMFYCA, https://www.youtube.com/watch?v=2PIPADMFYCA
+Squat, 3gqTBy0KlxM, https://www.youtube.com/watch?v=3gqTBy0KlxM
+Squat, QO9xMMew9xY, https://www.youtube.com/watch?v=QO9xMMew9xY
+Squat, a_fb6Kz7FQg, https://www.youtube.com/watch?v=a_fb6Kz7FQg
+Squat, hOzIP_sDfU0, https://www.youtube.com/watch?v=hOzIP_sDfU0
+Squat, i8oGQ03wqZc, https://www.youtube.com/watch?v=i8oGQ03wqZc
+Squat, iiKn5FiVUjI, https://www.youtube.com/watch?v=iiKn5FiVUjI
+Squat, l83R5PblSMA, https://www.youtube.com/watch?v=l83R5PblSMA
+JumpSquat, Azl5tkCzDcc, https://www.youtube.com/watch?v=Azl5tkCzDcc
+JumpSquat, BRfxI2Es2lE, https://www.youtube.com/watch?v=BRfxI2Es2lE
+JumpSquat, JwCaCql7VpQ, https://www.youtube.com/watch?v=JwCaCql7VpQ
+JumpSquat, YGGq0AE5Uyc, https://www.youtube.com/watch?v=YGGq0AE5Uyc
+JumpSquat, ZathPfv3NAI, https://www.youtube.com/watch?v=ZathPfv3NAI
+JumpSquat, dkS9j0GJw5E, https://www.youtube.com/watch?v=dkS9j0GJw5E
+JumpSquat, flBodwEKe30, https://www.youtube.com/watch?v=flBodwEKe30
+JumpSquat, h2vXbdsKZ1c, https://www.youtube.com/watch?v=h2vXbdsKZ1c
+JumpSquat, tZSYZdtbONc, https://www.youtube.com/watch?v=tZSYZdtbONc
+JumpingJack, 2W4ZNSwoW_4, https://www.youtube.com/watch?v=2W4ZNSwoW_4
+JumpingJack, PBHUfBzxczU, https://www.youtube.com/watch?v=PBHUfBzxczU
+JumpingJack, c4DAnQ6DtF8, https://www.youtube.com/watch?v=c4DAnQ6DtF8
+JumpingJack, iSSAk4XCsRA, https://www.youtube.com/watch?v=iSSAk4XCsRA
+JumpingJack, q_Z29u7nglQ, https://www.youtube.com/watch?v=q_Z29u7nglQ
+JumpingJack, uLVt6u15L98, https://www.youtube.com/watch?v=uLVt6u15L98
+JumpingJack, wxfa0HVPYBY, https://www.youtube.com/watch?v=wxfa0HVPYBY
+Lunge, 8w_iOpqjqNI, https://www.youtube.com/watch?v=8w_iOpqjqNI
+Lunge, GA-GIqoOWek, https://www.youtube.com/watch?v=GA-GIqoOWek
+Lunge, LlWTIjqtetY, https://www.youtube.com/watch?v=LlWTIjqtetY
+Lunge, LrStVVJlgf0, https://www.youtube.com/watch?v=LrStVVJlgf0
+Lunge, MxfTNXSFiYI, https://www.youtube.com/watch?v=MxfTNXSFiYI
+Lunge, TQfhY5oJ_Sc, https://www.youtube.com/watch?v=TQfhY5oJ_Sc
+Lunge, V1n7ZWElYkw, https://www.youtube.com/watch?v=V1n7ZWElYkw
+Lunge, g8-Ge9S0aUw, https://www.youtube.com/watch?v=g8-Ge9S0aUw
+Lunge, xrPteyQLGAo, https://www.youtube.com/watch?v=xrPteyQLGAo
+# excluded after screening: pFgaOr87HU4 (split screen), P-yaD24bUE8 (two people), zGeFrZKRaiY (crowded gym)

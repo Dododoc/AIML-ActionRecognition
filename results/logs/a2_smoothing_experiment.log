@@ -1,0 +1,42 @@
+42 clips
+Butterworth (zero-phase)      1.5 Hz jitter   17.7%  retention  91.89%  lag   -0.4 ms  rmse 3.57 cm
+Butterworth (zero-phase)        2 Hz jitter   23.8%  retention  94.96%  lag    0.0 ms  rmse 2.54 cm
+Butterworth (zero-phase)        3 Hz jitter   34.1%  retention  98.27%  lag    0.4 ms  rmse 1.55 cm
+Butterworth (zero-phase)        4 Hz jitter   41.5%  retention  98.95%  lag    0.0 ms  rmse 1.20 cm
+Butterworth (zero-phase)        5 Hz jitter   48.6%  retention  99.28%  lag    0.0 ms  rmse 0.99 cm
+Butterworth (zero-phase)        6 Hz jitter   55.5%  retention  99.48%  lag    0.0 ms  rmse 0.85 cm
+Butterworth (zero-phase)        8 Hz jitter   69.7%  retention  99.72%  lag    0.0 ms  rmse 0.63 cm
+Butterworth (zero-phase)       10 Hz jitter   84.1%  retention  99.87%  lag    0.0 ms  rmse 0.44 cm
+Savitzky-Golay                0.15 s jitter   61.6%  retention  99.43%  lag    0.0 ms  rmse 0.80 cm
+Savitzky-Golay                0.25 s jitter   47.2%  retention  98.73%  lag    0.0 ms  rmse 1.13 cm
+Savitzky-Golay                0.35 s jitter   39.3%  retention  97.84%  lag    0.8 ms  rmse 1.44 cm
+Savitzky-Golay                 0.5 s jitter   30.4%  retention  95.66%  lag    1.2 ms  rmse 2.12 cm
+Savitzky-Golay                 0.7 s jitter   23.3%  retention  92.41%  lag    2.0 ms  rmse 3.07 cm
+Savitzky-Golay                   1 s jitter   17.1%  retention  87.59%  lag    2.4 ms  rmse 4.73 cm
+Gaussian                    ¥ò 0.02 s jitter   74.2%  retention  99.05%  lag    0.0 ms  rmse 0.37 cm
+Gaussian                   ¥ò 0.035 s jitter   46.1%  retention  97.32%  lag    0.0 ms  rmse 0.99 cm
+Gaussian                    ¥ò 0.05 s jitter   35.5%  retention  95.42%  lag    0.0 ms  rmse 1.44 cm
+Gaussian                   ¥ò 0.075 s jitter   26.0%  retention  91.98%  lag    0.0 ms  rmse 2.21 cm
+Gaussian                     ¥ò 0.1 s jitter   20.2%  retention  88.49%  lag    0.0 ms  rmse 3.02 cm
+Gaussian                    ¥ò 0.15 s jitter   13.3%  retention  82.01%  lag    0.0 ms  rmse 4.61 cm
+Moving average                0.08 s jitter   62.0%  retention  98.87%  lag    0.0 ms  rmse 1.87 cm
+Moving average                0.12 s jitter   46.1%  retention  97.33%  lag    0.0 ms  rmse 1.25 cm
+Moving average                0.17 s jitter   38.1%  retention  95.75%  lag   -0.4 ms  rmse 2.12 cm
+Moving average                0.25 s jitter   28.5%  retention  92.33%  lag    0.9 ms  rmse 2.70 cm
+Moving average                0.33 s jitter   22.2%  retention  88.68%  lag    2.3 ms  rmse 3.46 cm
+Moving average                 0.5 s jitter   14.7%  retention  82.00%  lag    0.4 ms  rmse 5.14 cm
+One-Euro (causal)               fc 8 jitter   65.5%  retention  97.88%  lag    0.0 ms  rmse 1.55 cm
+One-Euro (causal)               fc 4 jitter   51.7%  retention  95.80%  lag    0.4 ms  rmse 2.65 cm
+One-Euro (causal)               fc 2 jitter   39.4%  retention  92.46%  lag   14.1 ms  rmse 4.07 cm
+One-Euro (causal)               fc 1 jitter   30.7%  retention  88.10%  lag   36.5 ms  rmse 5.52 cm
+One-Euro (causal)             fc 0.5 jitter   26.0%  retention  83.82%  lag   60.4 ms  rmse 6.67 cm
+One-Euro (causal)            fc 0.25 jitter   23.9%  retention  80.45%  lag   73.4 ms  rmse 7.43 cm
+Winter residual analysis: optimal cut-off per clip  mean 3.48  median 3.50  [3.5, 3.5, 3.25, 2.75, 3.25, 3.75, 3.25, 3.25, 3.25, 3.25, 4, 3.25, 3.75, 3.25, 3, 3.75, 3.25, 3.75, 3.25, 3.25, 3.75, 3.75, 4, 4.5, 3.5, 3.75, 3.75, 3.25, 3.5, 3.5, 3, 3, 3.5, 4, 3.5, 3.5, 3.75, 3.75, 3.25, 3.25, 3.25, 3.5]
+   Squat        mean 3.47 Hz  (n=8)
+   JumpSquat    mean 3.38 Hz  (n=14)
+   JumpingJack  mean 3.62 Hz  (n=10)
+   Lunge        mean 3.48 Hz  (n=10)
+99% power below (Hz): {'Squat': 1.8, 'JumpSquat': 3.5, 'JumpingJack': 3.9000000000000004, 'Lunge': 2.3000000000000003}
+saved D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\results\figures\s1_smoothing_tradeoff.png
+saved D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\results\figures\s3_residual_analysis.png
+saved D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\results\figures\s2_psd.png

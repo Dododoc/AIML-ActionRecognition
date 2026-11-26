@@ -1,0 +1,61 @@
+# 3D Motion Data Post-Processing (Assignment) · 김건 20225650
+
+The data-preparation stage of the final project (video-based human action recognition).
+Classes: **Squat · JumpSquat · JumpingJack · Lunge**, 33 YouTube videos → 42 curated clips.
+Report: `report/3DMotion_Report_김건_20225650.pptx`
+
+## What the problem is
+
+BlazePose `pose_world_landmarks` are **centred at the hip in every frame**:
+
+| | Raw | Provided (`create_height_corrected_target`) | Ours |
+|---|---|---|---|
+| feet below the floor (% frames) | 100 | 0 | 0 |
+| jitter: mean joint acceleration (m/s²) | 25.1 | 26.5 | **9.3** |
+| bone-length CV (%) | 9.3 | 9.3 | **0.95** |
+| JumpSquat airborne frames / max foot height | – | 0 % / 0 cm | **21 % / 27 cm** |
+| false flights in Squat / Lunge (should be 0) | – | 0 / 0 | 4 / 7 % |
+
+The provided method fixes the floor but glues the lowest foot to y = 0 **in every frame**, so every
+jump disappears. That removes the very cue that separates JumpSquat from Squat.
+
+## Pipeline (`utils/motion_pp.py`, called by `scripts/p1_2_post_processing.py`)
+
+| step | what | problem | how the setting was chosen |
+|---|---|---|---|
+| 0 | clip curation | intros, close-ups, scene cuts | from keypoints only (lower body visible, 2D teleport = cut) |
+| 1 | gap filling | missing detections were dropped → broken time axis | linear interpolation |
+| 2 | left/right swap fix | leg labels flicker in side views | Viterbi on 2D continuity; greedy and 3D versions failed (checked against video) |
+| 3 | spike removal | single-frame glitches | ≤ 3 frames, > 10 cm jump or > 30 % long-bone change; a 7-frame Hampel filter erased real arm swings |
+| 4 | zero-phase Butterworth | jitter | per-clip cut-off from Winter's residual analysis (mean 3.5 Hz); the 6 Hz hypothesis left 39 % more jitter |
+| 5 | bone-length normalisation | bone lengths vary 9 % | keep direction, length = clip median |
+| 6 | contact-aware root | no global motion, no jumps | lowest foot = floor + foot height measured in the 2D image; the 1st try (2D pelvis × scale) made feet float in 47 % of Squat frames |
+| 7 | resample to 30 fps | 24/25/30/60 fps mixed | linear interpolation |
+
+Validation without ground truth: for a ballistic flight, the time above height θ obeys
+`h − θ = g·T²/8`. 82 % of JumpSquat flights fall within 2× of this (median ratio 1.31); all false flights
+in Squat/Lunge fall outside it.
+
+## Reproduce
+
+```bash
+conda env create -f environment.yml      # mediapipe 0.10.21 (mp.solutions API)
+conda activate ai_ml_final
+# videos: data/raw_videos/<Class>/<youtube_id>.mp4 (not uploaded, see data/video_list.txt)
+python scripts/p1_create_raw_keypoints.py   # -> data/raw_keypoints/<Class>/*.npz (uploaded)
+bash run_all.sh                             # every number and figure of the report
+python report/build_report.py               # rebuilds the pptx from results/*.json
+```
+
+| script | output |
+|---|---|
+| `scripts/p1_create_raw_keypoints.py` | modified: also saves 2D landmarks, fps, resolution; one tracker per video |
+| `scripts/p1_2_post_processing.py` | provided method + ours → `data/processed/` (npy, Unity CSV), `data/processed_keypoints/` (p2 input format) |
+| `scripts/a1_problem_analysis.py` | problem statistics |
+| `scripts/a2_smoothing_experiment.py` | 5 filters × 6 strengths, residual analysis, PSD |
+| `scripts/a3_evaluate.py` | Raw / Provided / Ours + ablations, physics check |
+| `scripts/a4_classification_check.py` | baseline MLP (p2/p3 settings), video-grouped 5-fold × 3 seeds |
+| `scripts/a5_visualize.py`, `a6_viser_snapshot.py` | figures, comparison videos, Viser screenshots |
+| `scripts/original/` | the provided scripts, unchanged, for diffing |
+
+Viewer: `python scripts/p1_2_post_processing.py --view Azl5tkCzDcc_c0` shows provided (left) and ours (right) in Viser.

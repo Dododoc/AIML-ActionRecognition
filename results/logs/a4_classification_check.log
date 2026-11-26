@@ -1,0 +1,10 @@
+Raw 817 windows
+Provided 817 windows
+Ours 817 windows
+Raw       acc  65.1 ¡¾ 2.9  recall Squat: 77.1 JumpSquat: 55.5 JumpingJack: 69.5 Lunge: 56.6  Squat<->JumpSquat confusion 18.7%
+Provided  acc  63.6 ¡¾ 2.4  recall Squat: 77.4 JumpSquat: 62.6 JumpingJack: 62.0 Lunge: 51.0  Squat<->JumpSquat confusion 15.3%
+Ours      acc  64.5 ¡¾ 2.2  recall Squat: 76.8 JumpSquat: 64.0 JumpingJack: 66.7 Lunge: 49.4  Squat<->JumpSquat confusion 14.4%
+1-feature Squat vs JumpSquat (Raw     ): balanced acc  46.2 +- 1.0
+1-feature Squat vs JumpSquat (Provided): balanced acc  52.0 +- 0.0
+1-feature Squat vs JumpSquat (Ours    ): balanced acc  85.3 +- 0.2
+saved D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\results\figures\e3_confusion.png
