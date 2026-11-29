@@ -341,6 +341,7 @@ prov_lines = [
      N(f": {ALL('Raw', 'jitter'):.1f} → {ALL('Provided', 'jitter'):.1f} m/s² (+{pct_change(ALL('Raw', 'jitter'), ALL('Provided', 'jitter')):.0f}%), 발 떨림이 전신으로 전파")],
     [N("✗ ", color=RED, bold=True), B("발 왜곡", color=RED), N(f": 관절별 clamp가 발뒤꿈치를 눌러 {CLAMP:.0f}% 프레임 변형")],
     [N("–  P3 · P4 · P5 · P6 그대로", color=GRAY)],
+    [B("코드 수정", color=BLUE), N(": 제공 함수(기준선) 바로 뒤에 "), B("process_clip()"), N(" 호출 추가")],
 ]
 text(s3, 0.6, 2.7, 4.4, 1.14, prov_lines, size=9.3, line=1.04, space_after=1)
 
