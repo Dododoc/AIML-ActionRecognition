@@ -4,6 +4,18 @@ The data-preparation stage of the final project (video-based human action recogn
 Classes: **Squat · JumpSquat · JumpingJack · Lunge**, 33 YouTube videos → 42 curated clips.
 Report: `report/3DMotion_Report_김건_20225650.pptx`
 
+> **Assignment 3 (3D Motion Data Post-Processing) — for grading**
+> - Submitted version: tag [`assignment3`](../../tree/assignment3) (later commits are final-project work)
+> - Report (4 slides): `report/3DMotion_Report_김건_20225650.pptx`
+> - Modified code: `scripts/p1_create_raw_keypoints.py`, `scripts/p1_2_post_processing.py` (provided method kept as
+>   the baseline, our 7-step pipeline added via `process_clip()` in `utils/motion_pp.py`); originals in `scripts/original/`
+> - Before/after videos (not in the repo, in the e-class zip): `results/videos/*_compare.mp4` (Viser-style 3D),
+>   `results/videos/*_unity.mp4` (source video | Unity character: Raw · Provided · Ours)
+> - Key result: provided method fixes the floor but erases every jump; ours keeps the floor, cuts jitter 63 %,
+>   fixes bone length (CV 9.3 → 0.95 %) and restores jumps (JumpSquat feet up to 27 cm, physically consistent)
+>
+> Assignment 4 (project plan): `report/ProjectPlan_김건_20225650.pptx`
+
 ## What the problem is
 
 BlazePose `pose_world_landmarks` are **centred at the hip in every frame**:
