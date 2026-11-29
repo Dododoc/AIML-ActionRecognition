@@ -21,23 +21,22 @@ def timeline():
         for path in sorted(glob(os.path.join(RAW, c, "*.npz"))):
             rec = pp.load_npz(path)
             det, val = pp.frame_validity(rec)
-            kept = np.zeros(rec["F"], bool)
-            for s, e in pp.curate_segments(rec):
-                kept[s:e] = True
-            items.append((c, rec["fps"], det, kept, np.where(pp.detect_cuts(rec))[0]))
+            segs = pp.curate_segments(rec)
+            items.append((c, rec["fps"], det, segs, np.where(pp.detect_cuts(rec))[0]))
     fig, ax = plt.subplots(figsize=(4.9, 2.55))
     y = 0
     centers = []
     for c in CLASSES:
         ys = []
-        for (cc, fps, det, kept, cuts) in [it for it in items if it[0] == c]:
+        for (cc, fps, det, segs, cuts) in [it for it in items if it[0] == c]:
             dt = 1 / fps
             def spans(m):
                 m = np.concatenate([[0], m.astype(int), [0]]); d = np.diff(m)
                 return list(zip(np.where(d == 1)[0], np.where(d == -1)[0]))
             ax.broken_barh([(0, len(det) * dt)], (y, 0.62), color="#EEF1F4")
             ax.broken_barh([(a * dt, (b - a) * dt) for a, b in spans(det)], (y, 0.62), color="#C9D3DE")
-            ax.broken_barh([(a * dt, (b - a) * dt) for a, b in spans(kept)], (y, 0.62), color=CLASS_COLORS[c])
+            # one bar per clip, with a small white gap so adjacent clips can be counted
+            ax.broken_barh([(a * dt, (b - a) * dt - 0.35) for a, b in segs], (y, 0.62), color=CLASS_COLORS[c])
             for k in cuts:
                 ax.plot([k * dt] * 2, [y - 0.05, y + 0.67], color="#D62828", lw=0.8)
             ys.append(y); y += 1
@@ -48,7 +47,8 @@ def timeline():
         t.set_color(CLASS_COLORS[c]); t.set_fontweight("bold")
     ax.invert_yaxis()
     ax.set_xlabel("time (s)", fontsize=8.5)
-    ax.grid(axis="y", visible=False)
+    ax.grid(False)                                  # grid lines drawn over the bars hid clip boundaries
+    ax.set_axisbelow(True)
     ax.set_xlim(0, 45)
     ax.tick_params(axis="y", length=0)
     save(fig, "p1_timeline_compact.png")
