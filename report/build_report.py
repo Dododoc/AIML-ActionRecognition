@@ -461,17 +461,16 @@ lead(s5, [N("같은 순간을 영상 · Raw · Provided · Ours로 비교하면 
 section(s5, 0.45, 1.78, "①", "점프 1회: 영상 vs 3D (a5_visualize.py)", w=5.6)
 pic(s5, "r1_strip_jumpsquat.png", 0.45, 2.12, h=5.1, name="Strip")
 
-section(s5, 6.0, 1.78, "②", "Viser 비교 (최고점 프레임)", "a6_viser_snapshot.py", w=6.9)
-VW = 4.95
-pic(s5, "v1_viser_apex.png", 6.0, 2.1, w=VW, name="ViserApex")
-vh = VW * 527 / 1065
-for lbl, frac, col in [("Raw", 0.30, RAWC), ("Provided", 0.60, ORANGE), ("Ours", 0.89, BLUE)]:
-    text(s5, 6.0 + frac * VW - 0.6, 2.1 + vh - 0.02, 1.2, 0.24, [[B(lbl, color=col, size=10)]], align=PP_ALIGN.CENTER)
-caption(s5, 11.1, 2.2, 1.78, 2.5, [
-    [N("실제 Viser 화면, 회색 격자 = 바닥(y = 0)")], [N("")],
-    [B("Raw", color=RAWC), N(" 바닥 아래")], [B("Provided", color=ORANGE), N(" 최고점에도 착지")],
-    [B("Ours", color=BLUE), N(" 영상처럼 공중")], [N("")],
-    [N("4개 동작 3자 비교 영상:")], [N("results/videos/*_compare.mp4")]], size=8.6)
+section(s5, 6.0, 1.78, "②", "Unity 캐릭터 비교 (최고점 프레임)", "unity/MotionCompareCapture.cs", w=6.9)
+VW = 4.85
+pic(s5, "u2_unity_apex.png", 6.0, 2.1, w=VW, name="UnityApex")
+for lbl, frac, col in [("Raw", 0.213, RAWC), ("Provided", 0.50, ORANGE), ("Ours", 0.787, BLUE)]:
+    text(s5, 6.0 + frac * VW - 0.6, 2.12, 1.2, 0.24, [[B(lbl, color=col, size=10.5)]], align=PP_ALIGN.CENTER)
+caption(s5, 11.0, 2.12, 1.88, 2.55, [
+    [N("수업 Unity 프로젝트(Unity 6로 업그레이드) 캐릭터에 3가지 데이터를 리타게팅")], [N("")],
+    [B("Raw", color=RAWC), N(" 바닥에 박힘")], [B("Provided", color=ORANGE), N(" 최고점에도 착지")],
+    [B("Ours", color=BLUE), N(" 발과 그림자 사이가 뜸 = 영상처럼 공중")], [N("")],
+    [N("원본 | Unity 비교 영상 4개:")], [N("results/videos/*_unity.mp4")]], size=8.4)
 
 section(s5, 6.0, 4.72, "③", "최종 프로젝트 관점: 이 데이터로 분류하면?", "a4_classification_check.py", w=6.9)
 if os.path.exists(os.path.join(FIG, "e3_confusion.png")):

@@ -56,6 +56,24 @@ python report/build_report.py               # rebuilds the pptx from results/*.j
 | `scripts/a3_evaluate.py` | Raw / Provided / Ours + ablations, physics check |
 | `scripts/a4_classification_check.py` | baseline MLP (p2/p3 settings), video-grouped 5-fold × 3 seeds |
 | `scripts/a5_visualize.py`, `a6_viser_snapshot.py` | figures, comparison videos, Viser screenshots |
+| `scripts/a9_unity_export.py`, `unity/`, `a10_unity_video.py` | Unity character comparison (see below) |
+| `scripts/a8_plan_frames.py`, `report/build_plan.py` | Assignment 4 project-plan slide |
 | `scripts/original/` | the provided scripts, unchanged, for diffing |
 
 Viewer: `python scripts/p1_2_post_processing.py --view Azl5tkCzDcc_c0` shows provided (left) and ours (right) in Viser.
+
+## Unity visualisation (Raw | Provided | Ours on the course character)
+
+The course Unity project (2022.3.62f3) opens in Unity 6 (6000.2.4f1) without changes; a copy was upgraded and used.
+
+```bash
+python scripts/a9_unity_export.py          # -> data/unity/<clip>/{raw,provided,ours}.csv, all at 30 fps (course CSV format)
+cp unity/MotionCompareCapture.cs <UnityProject>/Assets/Editor/
+PROJECT=<UnityProject> bash unity/render_all.sh   # Unity batch mode -> results/unity_frames/<clip>/f*.png
+python scripts/a10_unity_video.py          # -> results/videos/<clip>_unity.mp4 (source video | Unity)
+```
+
+`MotionCompareCapture.cs` puts the same humanoid character (`Ch20_nonPBR.fbx`) three times side by side and drives
+it from the CSVs: pelvis frame from hips/shoulders, then each limb bone is rotated so it points along the matching
+BlazePose joint pair. A shadow-casting light makes floor contact visible: Raw sinks into the floor, Provided stays on
+it even at the jump apex, Ours leaves a gap between feet and shadow. In the editor: *Tools > Motion Compare > Capture*.
