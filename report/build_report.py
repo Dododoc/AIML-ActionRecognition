@@ -430,7 +430,7 @@ abl = [["뺀 단계 (나머지는 그대로)", "나빠지는 지표", "Ours → 
        ["4 저역통과", "떨림 (m/s²)", f"{jit_o:.1f} → {ALL('Ours w/o smoothing', 'jitter'):.1f}"],
        ["4 클립별 fc 대신 6 Hz 고정", "떨림 (m/s²)", f"{jit_o:.1f} → {ALL('Ours, fixed 6 Hz', 'jitter'):.1f}"],
        ["5 뼈 길이 고정", "뼈 길이 CV (%)", f"{ALL('Ours', 'bone_cv'):.2f} → {ALL('Ours w/o bone norm.', 'bone_cv'):.1f}"],
-       ["6 2D 발 높이 (= 프레임별 바닥)", "JumpSquat 체공 (%)", f"{CL('Ours', 'JumpSquat', 'airborne'):.0f} → {CL('Ours w/o clearance (per-frame)', 'JumpSquat', 'airborne'):.0f}"],
+       ["6 발 높이 h (= 매 프레임 바닥)", "JumpSquat 체공 (%)", f"{CL('Ours', 'JumpSquat', 'airborne'):.0f} → {CL('Ours w/o clearance (per-frame)', 'JumpSquat', 'airborne'):.0f}"],
        ["6 루트 전체 (클립 바닥 1개만)", "Squat 가짜 체공 (%)", f"{CL('Ours', 'Squat', 'airborne'):.0f} → {CL('Ours w/o root (clip ground)', 'Squat', 'airborne'):.0f}"],
        ["6 대신 1차 시도 (2D 골반 궤적)", "Squat 가짜 체공 (%)", f"{CL('Ours', 'Squat', 'airborne'):.0f} → {CL('1st try: 2D pelvis root', 'Squat', 'airborne'):.0f}"]]
 table(s4, 0.45, 4.92, 6.4, abl, [2.6, 1.75, 2.05], row_h=0.26, size=9, highlight_col=2, name="AblationTable")
