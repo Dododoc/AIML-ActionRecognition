@@ -1,0 +1,27 @@
+
+=== B0: 베이스라인: 제공 코드 그대로 (p2 윈도우 30프레임·stride 15·99차원, p3 ActionMLP). num_classes만 4로 수정
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.0, "align": "none", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  67.1  macro-F1 0.674
+  seed 43: acc  69.0  macro-F1 0.692
+  seed 44: acc  68.3  macro-F1 0.684
+--> B0: acc 68.1 ± 0.8  macro-F1 0.683 ± 0.007  train acc 99.6  (905 windows, 262.0 s)
+    per-class F1: Squat 0.74  JumpSquat 0.62  JumpingJack 0.76  Lunge 0.61
+    on moving windows (812): acc 71.1 ± 0.6  macro-F1 0.714
+
+=== E1: 윈도우마다 골반 좌우 축이 +x를 향하도록 수직축 회전 (몸 방향 정규화)
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.0, "align": "facing", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  71.0  macro-F1 0.710
+  seed 43: acc  71.9  macro-F1 0.717
+  seed 44: acc  69.2  macro-F1 0.691
+--> E1: acc 70.7 ± 1.2  macro-F1 0.706 ± 0.011  train acc 98.8  (905 windows, 224.6 s)
+    per-class F1: Squat 0.73  JumpSquat 0.67  JumpingJack 0.73  Lunge 0.70
+    on moving windows (812): acc 73.9 ± 0.9  macro-F1 0.737
+
+=== E2: 라벨 규칙 추가: 몸 관절 평균 속도 0.1 m/s 미만 윈도우는 '정지'로 보고 학습·평가에서 제외 (기준값은 속도 분포의 하위 10%이고, 기준 위·아래 윈도우를 영상으로 확인함). 비교는 모든 실험을 같은 '움직이는 윈도우' 집합에서 측정
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  75.6  macro-F1 0.750
+  seed 43: acc  78.8  macro-F1 0.785
+  seed 44: acc  76.5  macro-F1 0.763
+--> E2: acc 77.0 ± 1.4  macro-F1 0.766 ± 0.014  train acc 99.3  (812 windows, 191.3 s)
+    per-class F1: Squat 0.75  JumpSquat 0.71  JumpingJack 0.82  Lunge 0.79
+    on moving windows (812): acc 77.0 ± 1.4  macro-F1 0.766

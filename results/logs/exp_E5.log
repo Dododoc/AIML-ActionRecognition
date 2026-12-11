@@ -1,0 +1,18 @@
+
+=== E5: 모델 MLP → 1D-CNN (시간축 합성곱 3층, 커널 5프레임, 채널 64, 시간 평균 풀링, dropout 0.3). 파라미터 76.9만 → 7.3만 개, 윈도우 길이와 무관
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  85.6  macro-F1 0.854
+  seed 43: acc  70.2  macro-F1 0.711
+  seed 44: acc  85.1  macro-F1 0.850
+--> E5: acc 80.3 ± 7.1  macro-F1 0.805 ± 0.067  train acc 99.2  (644 windows, 317.0 s)
+    per-class F1: Squat 0.81  JumpSquat 0.70  JumpingJack 0.88  Lunge 0.83
+    on moving windows (644): acc 80.3 ± 7.1  macro-F1 0.805
+
+=== E5c: 대조 실험: E5와 같은 1D-CNN을 30프레임(1.0 s) 윈도우로
+    {"prep": "ours", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  70.2  macro-F1 0.705
+  seed 43: acc  73.5  macro-F1 0.739
+  seed 44: acc  75.3  macro-F1 0.751
+--> E5c: acc 73.0 ± 2.1  macro-F1 0.732 ± 0.020  train acc 97.0  (695 windows, 291.3 s)
+    per-class F1: Squat 0.72  JumpSquat 0.66  JumpingJack 0.78  Lunge 0.76
+    on moving windows (695): acc 73.0 ± 2.1  macro-F1 0.732

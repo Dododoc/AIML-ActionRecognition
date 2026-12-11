@@ -1,0 +1,9 @@
+
+=== E4: 윈도우 길이 30 → 60프레임 (2.0 s). JumpSquat 반복의 89%, JumpingJack의 95%가 한 윈도우에 들어가고 중앙값 기준 Lunge 반복의 약 60%, Squat 반복의 약 절반을 담는 길이. stride 15는 그대로
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  75.2  macro-F1 0.754
+  seed 43: acc  67.7  macro-F1 0.680
+  seed 44: acc  71.4  macro-F1 0.716
+--> E4: acc 71.4 ± 3.0  macro-F1 0.716 ± 0.030  train acc 99.3  (644 windows, 286.4 s)
+    per-class F1: Squat 0.73  JumpSquat 0.67  JumpingJack 0.82  Lunge 0.64
+    on moving windows (644): acc 71.4 ± 3.0  macro-F1 0.716

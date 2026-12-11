@@ -12,6 +12,8 @@ Changes vs. the provided reference code (marked [MOD]):
           The 2D image landmarks are needed by the post-processing step to recover the
           root (pelvis) trajectory, which pose_world_landmarks do not contain
           (world landmarks are always centered at the hip midpoint).
+  [MOD-3] `--test` reads the self-filmed test videos (data/raw_videos_test/<Class>/*.mp4|.mov) and
+          writes data/test_keypoints/<Class>/<name>.npz. These videos are never used for training.
   The pose model settings are unchanged (model_complexity=2, smooth_landmarks=True).
 """
 import os
@@ -27,6 +29,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RAW_VIDEO_DIR = os.path.join(ROOT, "data", "raw_videos")
 RAW_KEYPOINT_DIR = os.path.join(ROOT, "data", "raw_keypoints")
 RAW_TEST_DIR = os.path.join(ROOT, "data", "test_keypoints")
+TEST_VIDEO_DIR = os.path.join(ROOT, "data", "raw_videos_test")      # [MOD-3] self-filmed test videos
 
 os.makedirs(RAW_VIDEO_DIR, exist_ok=True)
 os.makedirs(RAW_KEYPOINT_DIR, exist_ok=True)
@@ -110,15 +113,21 @@ def extract_3d_keypoints(video_path, dir_path=RAW_KEYPOINT_DIR, name="Data"):
 
 def main():
     # [MOD-1] process every class folder of local videos
-    class_dirs = sorted(d for d in glob.glob(os.path.join(RAW_VIDEO_DIR, "*")) if os.path.isdir(d))
-    only = set(sys.argv[1:])            # optional: python p1_create_raw_keypoints.py Squat Lunge
+    # [MOD-3] --test: self-filmed test videos data/raw_videos_test/<Class>/ -> data/test_keypoints/<Class>/
+    args = sys.argv[1:]
+    test = "--test" in args
+    video_dir, key_dir = (TEST_VIDEO_DIR, RAW_TEST_DIR) if test else (RAW_VIDEO_DIR, RAW_KEYPOINT_DIR)
+    class_dirs = sorted(d for d in glob.glob(os.path.join(video_dir, "*")) if os.path.isdir(d))
+    only = set(a for a in args if not a.startswith("--"))   # optional: ... p1_create_raw_keypoints.py Squat Lunge
     for cdir in class_dirs:
         cname = os.path.basename(cdir)
         if only and cname not in only:
             continue
-        out_dir = os.path.join(RAW_KEYPOINT_DIR, cname)
+        out_dir = os.path.join(key_dir, cname)
         os.makedirs(out_dir, exist_ok=True)
-        for video_path in sorted(glob.glob(os.path.join(cdir, "*.mp4"))):
+        videos = sorted(f for f in glob.glob(os.path.join(cdir, "*"))
+                        if os.path.splitext(f)[1].lower() in (".mp4", ".mov"))
+        for video_path in videos:
             name = os.path.splitext(os.path.basename(video_path))[0]
             if os.path.exists(os.path.join(out_dir, f"{name}.npz")):
                 continue

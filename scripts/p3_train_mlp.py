@@ -1,5 +1,6 @@
 
 from pathlib import Path
+import json
 
 import numpy as np
 import torch
@@ -64,7 +65,10 @@ def main():
     )
 
     # Create MLP model
-    model = ActionMLP().to(device)
+    # [MOD] num_classes=2 (default) -> number of classes in labels.json (4: Squat, JumpSquat, JumpingJack, Lunge)
+    with open(DATA_DIR / "labels.json", encoding="utf-8") as f:
+        num_classes = len(json.load(f))
+    model = ActionMLP(num_classes=num_classes).to(device)
 
     criterion = nn.CrossEntropyLoss()
     optimizer = torch.optim.Adam(

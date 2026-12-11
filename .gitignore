@@ -15,3 +15,8 @@ scripts/__pycache__/
 ~$*
 data/unity/
 results/unity_frames/
+
+# experiment cache (rebuilt automatically from the keypoint files)
+data/cache/
+# self-filmed test videos (personal data, never uploaded)
+data/raw_videos_test/

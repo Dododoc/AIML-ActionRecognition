@@ -1,0 +1,20 @@
+# Python 3.10
+# pip install -r requirements.txt
+#
+# keypoint extraction (p1)
+mediapipe==0.10.21
+protobuf==4.25.3
+opencv-python==4.11.0.86
+# post-processing, dataset, training, evaluation
+numpy==1.26.4
+scipy==1.15.3
+pandas==2.3.3
+torch==2.14.1
+scikit-learn==1.7.2
+tqdm==4.70.1
+# figures and videos
+matplotlib==3.10.9
+imageio==2.38.0
+imageio-ffmpeg==0.8.1
+# optional: 3D viewer (utils/viser_test.py, scripts/a6_viser_snapshot.py)
+viser==1.1.1

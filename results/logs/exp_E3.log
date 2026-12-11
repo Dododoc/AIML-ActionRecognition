@@ -1,0 +1,18 @@
+
+=== E3: 입력을 과제 3 후처리 결과로 교체 (접촉 기반 루트 복원으로 바닥 기준 몸 높이 포함, 30 fps 통일)
+    {"prep": "ours", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  79.7  macro-F1 0.798
+  seed 43: acc  69.6  macro-F1 0.700
+  seed 44: acc  78.6  macro-F1 0.785
+--> E3: acc 76.0 ± 4.5  macro-F1 0.761 ± 0.044  train acc 98.4  (695 windows, 226.3 s)
+    per-class F1: Squat 0.79  JumpSquat 0.71  JumpingJack 0.82  Lunge 0.72
+    on moving windows (695): acc 76.0 ± 4.5  macro-F1 0.761
+
+=== E3c: 대조 실험: E3와 같은 후처리지만 매 프레임 골반 중심으로 되돌림 (높이 정보만 제거)
+    {"prep": "ours_local", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  76.1  macro-F1 0.763
+  seed 43: acc  66.8  macro-F1 0.667
+  seed 44: acc  72.7  macro-F1 0.726
+--> E3c: acc 71.8 ± 3.9  macro-F1 0.719 ± 0.040  train acc 99.2  (695 windows, 144.9 s)
+    per-class F1: Squat 0.74  JumpSquat 0.63  JumpingJack 0.78  Lunge 0.72
+    on moving windows (695): acc 71.8 ± 3.9  macro-F1 0.719
