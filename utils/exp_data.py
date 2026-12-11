@@ -168,7 +168,16 @@ def feat_xyz(W):
     return W.reshape(len(W), W.shape[1], -1)
 
 
-FEATURES = {"xyz": feat_xyz}
+def feat_xyz_vel(W, fps=30.0):
+    """Positions + velocities: 99 positions and 99 velocities (m/s, frame difference x fps; first frame
+    repeats the second) = 198 numbers per frame. Velocity per frame is ~1 cm against a 2 m coordinate range,
+    so it is given to the model explicitly instead of being left buried in the positions."""
+    v = np.diff(W, axis=1) * fps
+    v = np.concatenate([v[:, :1], v], 1)
+    return np.concatenate([feat_xyz(W), feat_xyz(v)], -1)
+
+
+FEATURES = {"xyz": feat_xyz, "xyz_vel": feat_xyz_vel}
 
 
 def featurize(W, name):

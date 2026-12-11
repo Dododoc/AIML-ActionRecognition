@@ -70,7 +70,7 @@ def train_one(cfg, Xtr, ytr, Xva, yva, seed, Xaug=None, yaug=None):
             crit(model(xb), yb).backward()
             opt.step()
         tr = (predict_proba(model, Xtr).argmax(1) == ytr).mean()
-        va = (predict_proba(model, Xva).argmax(1) == yva).mean()
+        va = (predict_proba(model, Xva).argmax(1) == yva).mean() if Xva is not None and len(Xva) else np.nan
         curve.append((float(tr), float(va)))
     return model, curve
 

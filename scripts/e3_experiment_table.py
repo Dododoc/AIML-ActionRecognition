@@ -8,15 +8,33 @@ import json
 import os
 import sys
 
+import numpy as np
+
 sys.stdout.reconfigure(encoding="utf-8")  # Korean text and symbols in the Windows console
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from experiments import BASE, EXPERIMENTS, config  # noqa: E402
+from experiments import BASE, EXPERIMENTS, NOTES, config  # noqa: E402
 from utils.exp_core import OUT_DIR  # noqa: E402
 from utils.exp_data import CLASSES  # noqa: E402
 
 OUT = os.path.join(ROOT, "docs", "EXPERIMENT_LOG.md")
+
+
+def video_level(exp_id, common):
+    """Accuracy when each video's window probabilities are averaged (same video set for every experiment)."""
+    p = np.load(os.path.join(OUT_DIR, f"{exp_id}_pred.npz"))
+    P, y, v = p["probs"], p["y"], p["video"]
+    accs = []
+    for s in range(len(P)):
+        accs.append(np.mean([P[s][v == x].mean(0).argmax() == y[v == x][0] for x in common]))
+    return float(np.mean(accs)), float(np.std(accs))
+
+
+def common_videos():
+    sets = [set(np.load(os.path.join(OUT_DIR, f"{e}_pred.npz"))["video"]) for e in EXPERIMENTS
+            if os.path.exists(os.path.join(OUT_DIR, f"{e}_pred.npz"))]
+    return sorted(set.intersection(*sets))
 
 
 def diff(exp_id):
@@ -33,9 +51,12 @@ def main():
              "모든 실험을 같은 기준으로 비교하기 위한 공통 지표.", "",
              f"기본 설정: `{json.dumps(BASE, ensure_ascii=False)}`", "",
              "## 요약 표", "",
-             "| ID | 바꾼 설정 | 윈도우 | 정확도 | macro-F1 | 움직이는 윈도우 정확도 | 학습 정확도 | "
+             "| ID | 바꾼 설정 | 윈도우 | 정확도 | macro-F1 | 영상 단위 정확도 | 학습 정확도 | "
              + " | ".join(f"F1 {c}" for c in CLASSES) + " |",
              "|---|---|---|---|---|---|---|" + "---|" * len(CLASSES)]
+    common = common_videos()
+    lines[5:5] = [f"'영상 단위 정확도'는 영상마다 윈도우 확률을 평균해 판정한 정확도로, 모든 실험에 공통인 "
+                  f"{len(common)}개 영상에서 계산 (실험마다 윈도우 집합이 달라 윈도우 정확도를 직접 비교하기 어려움).", ""]
     done = []
     for exp_id in EXPERIMENTS:
         path = os.path.join(OUT_DIR, f"{exp_id}.json")
@@ -45,10 +66,11 @@ def main():
         with open(path, encoding="utf-8") as fh:
             r = json.load(fh)
         done.append((exp_id, r))
-        a = r["active"]
+        vm, vs = video_level(exp_id, common)
+        r["video_level"] = (vm, vs)
         lines.append(
             f"| {exp_id} | {diff(exp_id)} | {r['n_windows']} | {r['acc_mean']*100:.1f} ± {r['acc_std']*100:.1f} | "
-            f"{r['macro_f1_mean']:.3f} ± {r['macro_f1_std']:.3f} | {a['acc_mean']*100:.1f} | "
+            f"{r['macro_f1_mean']:.3f} ± {r['macro_f1_std']:.3f} | {vm*100:.1f} ± {vs*100:.1f} | "
             f"{r['train_acc_mean']*100:.1f} | "
             + " | ".join(f"{r['per_class'][c]['f1']:.2f}" for c in CLASSES) + " |")
     lines += ["", "## 실험별 진단 · 바꾼 것 · 결과 · 해석", ""]
@@ -59,11 +81,15 @@ def main():
         r = dict(done).get(exp_id)
         if r:
             lines.append(f"- **결과:** 정확도 {r['acc_mean']*100:.1f} ± {r['acc_std']*100:.1f}%, macro-F1 "
-                         f"{r['macro_f1_mean']:.3f}, 움직이는 윈도우 {r['active']['acc_mean']*100:.1f}%, "
+                         f"{r['macro_f1_mean']:.3f}, 영상 단위 {r['video_level'][0]*100:.1f}%, "
                          f"학습 {r['train_acc_mean']*100:.1f}%  (그림: `results/experiments/{exp_id}.png`)")
         else:
             lines.append("- **결과:** (미실행)")
         lines += [f"- **해석 · 다음:** {e['interpretation'] or '(작성 전)'}", ""]
+    for note_id, e in NOTES.items():
+        lines += [f"### {note_id} (재학습 없는 분석)", "",
+                  f"- **진단:** {e['diagnosis']}", f"- **바꾼 것:** {e['change']}",
+                  f"- **해석 · 다음:** {e['interpretation']}", ""]
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as fh:
         fh.write("\n".join(lines) + "\n")

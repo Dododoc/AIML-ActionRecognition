@@ -1,0 +1,9 @@
+
+=== E7: 입력 피처: 관절 위치 99 → 위치 99 + 속도 99 (m/s, 프레임 차분 × 30) = 198차원
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz_vel", "model": "cnn", "aug": ["mirror", "fast", "slow"], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  87.6  macro-F1 0.875
+  seed 43: acc  86.6  macro-F1 0.867
+  seed 44: acc  89.3  macro-F1 0.891
+--> E7: acc 87.8 ± 1.1  macro-F1 0.878 ± 0.010  train acc 100.0  (644 windows, 1481.2 s)
+    per-class F1: Squat 0.83  JumpSquat 0.79  JumpingJack 0.96  Lunge 0.94
+    on moving windows (644): acc 87.8 ± 1.1  macro-F1 0.878

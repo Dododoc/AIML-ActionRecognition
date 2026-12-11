@@ -113,7 +113,41 @@ EXPERIMENTS = {
                   "1.2~1.7 s)의 다양성이 부족",
         change="학습 fold에만 데이터 증강 추가: 좌우 반전(x → −x, 좌우 관절 교환), 재생 속도 ×1.25, ×0.8. "
                "학습 윈도우 약 4배. 평가는 원본 윈도우만",
-        interpretation="",
+        interpretation="83.1 ± 1.8% (macro-F1 0.830). seed 편차 ±7.1 → ±1.8로 진단한 불안정이 줄어듦 "
+                       "(seed별 84.5 / 80.6 / 84.2). JumpSquat F1 +0.05, Lunge F1 +0.07(0.90), Squat −0.01. "
+                       "뒤집히던 영상 안정화(iiKn5FiVUjI 33→100%, BRfxI2Es2lE 67→100%). 남은 가장 큰 혼동 "
+                       "Squat→JumpSquat 16%, JumpSquat→Squat 21%. 윈도우 안 발 높이 최댓값별로 보면 20 cm 이상 뛴 "
+                       "JumpSquat은 98.6% 정답, 10 cm 미만은 10~23%: 낮게 뛰는 영상(flBodwEKe30 9.9 cm, "
+                       "dkS9j0GJw5E 11.3 cm)이 틀림. 틀린 58개 윈도우에서 골반의 최대 상승 속도는 정답 쪽을 가리킴"
+                       "(JumpSquat→Squat 오답 1.05 m/s, Squat→JumpSquat 오답 0.37 m/s, 기준 0.85 m/s 규칙이 오답의 "
+                       "69%에서 정답) → 다음: 속도를 입력에 명시 (E7)",
+    ),
+    "E7": dict(
+        parent="E6", set=dict(feat="xyz_vel"),
+        diagnosis="Squat↔JumpSquat 오답은 점프가 낮아(10 cm 미만) 높이로는 애매한 윈도우. 이 오답에서 골반의 "
+                  "최대 상승 속도는 정답을 가리키지만(69%), 프레임 간 위치 변화는 평균 1.2 cm로 좌표 범위 2.24 m의 "
+                  "0.5%에 불과해 입력 속에 묻혀 있음",
+        change="입력 피처: 관절 위치 99 → 위치 99 + 속도 99 (m/s, 프레임 차분 × 30) = 198차원",
+        interpretation="87.8 ± 1.1% (macro-F1 0.878, seed별 87.6 / 86.6 / 89.3). 모든 클래스 F1 상승(Squat +0.03, "
+                       "JumpSquat +0.03, JumpingJack +0.09, Lunge +0.04). Squat→JumpSquat 16 → 7%: 가짜 점프로 "
+                       "틀리던 Squat 영상 hOzIP_sDfU0 22 → 78%. 그러나 겨냥한 JumpSquat→Squat은 21 → 26%로 오히려 "
+                       "늘어남: 낮게 뛰는 두 영상(dkS9j0GJw5E 11.3 cm 18.5%, flBodwEKe30 9.9 cm 0%)이 그대로 틀리고, "
+                       "발 높이 10 cm 미만 JumpSquat 윈도우 정답률 13%. → 최종 모델로 채택. 남은 실패(낮은 점프)는 "
+                       "분석 절에서 해결하지 못한 실패로 다룸",
+    ),
+}
+
+# Analyses that change how results are presented, not the trained model (no retraining).
+NOTES = {
+    "E8": dict(
+        diagnosis="데모는 시간에 따라 라벨을 보여 줘야 함 (Final Guide p.2: 예측 표현 단위는 자유, 이유를 보고서에). "
+                  "E7 윈도우 단위 예측에서 같은 클립의 연속 윈도우끼리 라벨이 바뀌는 비율 4.5%",
+        change="예측 표현 단위: 윈도우(2 s) → 인접 3개 윈도우 확률 평균(약 3 s). 비교: 5·7개, 클립 전체 "
+               "(scripts/e6_prediction_unit.py, 재학습 없음)",
+        interpretation="3개: 88.3%·라벨 변경 2.8%, 5개: 89.1%·1.8%, 7개: 89.2%·1.0%, 클립 전체 90.5%. 3개를 선택: "
+                       "깜빡임을 거의 절반으로 줄이면서 동작이 바뀌는 순간을 1 s 정도만 늦춤. 5개 이상은 정확도 이득이 "
+                       "0.8%p뿐인데 전환 구간이 4~5 s 흐려짐. 클립 전체 평균은 한 영상에 한 동작만 있을 때만 쓸 수 있어 "
+                       "데모에는 부적합",
     ),
 }
 

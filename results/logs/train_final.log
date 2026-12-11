@@ -1,0 +1,4 @@
+=== train B0 on all training videos: 베이스라인: 제공 코드 그대로 (p2 윈도우 30프레임·stride 15·99차원, p3 ActionMLP). num_classes만 4로 수정
+train acc 98.8%  (905 windows + 0 augmented) -> D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\checkpoints\B0.pth
+=== train E7 on all training videos: 입력 피처: 관절 위치 99 → 위치 99 + 속도 99 (m/s, 프레임 차분 × 30) = 198차원
+train acc 100.0%  (644 windows + 1955 augmented) -> D:\Projects\AI_ML_UnityProject\AI_ML_Python_Final\final_project\checkpoints\E7.pth

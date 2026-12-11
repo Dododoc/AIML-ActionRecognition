@@ -1,0 +1,9 @@
+
+=== E6: 학습 fold에만 데이터 증강 추가: 좌우 반전(x → −x, 좌우 관절 교환), 재생 속도 ×1.25, ×0.8. 학습 윈도우 약 4배. 평가는 원본 윈도우만
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "aug": ["mirror", "fast", "slow"], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  84.5  macro-F1 0.843
+  seed 43: acc  80.6  macro-F1 0.805
+  seed 44: acc  84.2  macro-F1 0.841
+--> E6: acc 83.1 ± 1.8  macro-F1 0.830 ± 0.017  train acc 100.0  (644 windows, 1295.1 s)
+    per-class F1: Squat 0.79  JumpSquat 0.76  JumpingJack 0.87  Lunge 0.90
+    on moving windows (644): acc 83.1 ± 1.8  macro-F1 0.830
