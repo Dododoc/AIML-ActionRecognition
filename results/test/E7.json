@@ -1,0 +1,675 @@
+{
+ "id": "E7",
+ "cfg": {
+  "prep": "ours",
+  "seq_len": 60,
+  "stride": 15,
+  "min_speed": 0.1,
+  "align": "facing",
+  "feat": "xyz_vel",
+  "model": "cnn",
+  "aug": [
+   "mirror",
+   "fast",
+   "slow"
+  ],
+  "epochs": 30,
+  "lr": 0.001,
+  "batch": 16,
+  "folds": 5,
+  "seeds": [
+   42,
+   43,
+   44
+  ]
+ },
+ "n_windows": 289,
+ "n_clips": 28,
+ "video_acc": 0.7142857142857143,
+ "coverage": {
+  "videos_judged": 19,
+  "videos": 21,
+  "seconds_judged": 186.0,
+  "seconds": 243.5
+ },
+ "per_video": {
+  "JumpSquat_friend_45": {
+   "cls": "JumpSquat",
+   "n_windows": 1,
+   "seconds": 13.2,
+   "coverage": 0.151,
+   "window_acc": 0.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "JumpSquat_friend_front": {
+   "cls": "JumpSquat",
+   "n_windows": 20,
+   "seconds": 11.8,
+   "coverage": 0.977,
+   "window_acc": 0.7,
+   "video_pred": "JumpSquat",
+   "share": [
+    0.25,
+    0.7,
+    0.0,
+    0.05
+   ]
+  },
+  "JumpSquat_friend_side": {
+   "cls": "JumpSquat",
+   "n_windows": 14,
+   "seconds": 9.0,
+   "coverage": 0.944,
+   "window_acc": 1.0,
+   "video_pred": "JumpSquat",
+   "share": [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  "JumpSquat_self_45": {
+   "cls": "JumpSquat",
+   "n_windows": 0,
+   "seconds": 8.4,
+   "coverage": 0.0,
+   "window_acc": null,
+   "video_pred": "not judged",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "JumpSquat_self_front": {
+   "cls": "JumpSquat",
+   "n_windows": 17,
+   "seconds": 10.2,
+   "coverage": 0.98,
+   "window_acc": 0.11764705882352941,
+   "video_pred": "Squat",
+   "share": [
+    0.882,
+    0.118,
+    0.0,
+    0.0
+   ]
+  },
+  "JumpSquat_self_front_low": {
+   "cls": "JumpSquat",
+   "n_windows": 16,
+   "seconds": 9.8,
+   "coverage": 0.969,
+   "window_acc": 0.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "JumpingJack_friend_45": {
+   "cls": "JumpingJack",
+   "n_windows": 8,
+   "seconds": 5.6,
+   "coverage": 0.97,
+   "window_acc": 1.0,
+   "video_pred": "JumpingJack",
+   "share": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "JumpingJack_friend_front": {
+   "cls": "JumpingJack",
+   "n_windows": 12,
+   "seconds": 7.6,
+   "coverage": 0.987,
+   "window_acc": 1.0,
+   "video_pred": "JumpingJack",
+   "share": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "JumpingJack_friend_side": {
+   "cls": "JumpingJack",
+   "n_windows": 6,
+   "seconds": 5.0,
+   "coverage": 0.897,
+   "window_acc": 0.16666666666666666,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "JumpingJack_self_45": {
+   "cls": "JumpingJack",
+   "n_windows": 11,
+   "seconds": 7.0,
+   "coverage": 0.99,
+   "window_acc": 1.0,
+   "video_pred": "JumpingJack",
+   "share": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "JumpingJack_self_front": {
+   "cls": "JumpingJack",
+   "n_windows": 8,
+   "seconds": 6.9,
+   "coverage": 0.79,
+   "window_acc": 1.0,
+   "video_pred": "JumpingJack",
+   "share": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  "Lunge_friend_45": {
+   "cls": "Lunge",
+   "n_windows": 16,
+   "seconds": 14.1,
+   "coverage": 0.883,
+   "window_acc": 1.0,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Lunge_friend_front": {
+   "cls": "Lunge",
+   "n_windows": 17,
+   "seconds": 18.4,
+   "coverage": 0.785,
+   "window_acc": 1.0,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Lunge_friend_side": {
+   "cls": "Lunge",
+   "n_windows": 25,
+   "seconds": 14.4,
+   "coverage": 0.97,
+   "window_acc": 1.0,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Lunge_self_45": {
+   "cls": "Lunge",
+   "n_windows": 21,
+   "seconds": 14.8,
+   "coverage": 0.908,
+   "window_acc": 1.0,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Lunge_self_front": {
+   "cls": "Lunge",
+   "n_windows": 31,
+   "seconds": 17.0,
+   "coverage": 0.998,
+   "window_acc": 1.0,
+   "video_pred": "Lunge",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Squat_friend_45": {
+   "cls": "Squat",
+   "n_windows": 0,
+   "seconds": 13.2,
+   "coverage": 0.0,
+   "window_acc": null,
+   "video_pred": "not judged",
+   "share": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Squat_friend_front": {
+   "cls": "Squat",
+   "n_windows": 33,
+   "seconds": 20.0,
+   "coverage": 0.976,
+   "window_acc": 1.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Squat_friend_side": {
+   "cls": "Squat",
+   "n_windows": 4,
+   "seconds": 16.6,
+   "coverage": 0.3,
+   "window_acc": 1.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Squat_self_45": {
+   "cls": "Squat",
+   "n_windows": 14,
+   "seconds": 11.1,
+   "coverage": 0.898,
+   "window_acc": 1.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "Squat_self_front": {
+   "cls": "Squat",
+   "n_windows": 15,
+   "seconds": 9.4,
+   "coverage": 0.956,
+   "window_acc": 1.0,
+   "video_pred": "Squat",
+   "share": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "acc": 0.8512110726643599,
+ "macro_f1": 0.826984446184611,
+ "f1": {
+  "Squat": 0.7810650887573964,
+  "JumpSquat": 0.6122448979591837,
+  "JumpingJack": 0.9411764705882353,
+  "Lunge": 0.9734513274336283
+ },
+ "cm": [
+  [
+   66,
+   0,
+   0,
+   0
+  ],
+  [
+   37,
+   30,
+   0,
+   1
+  ],
+  [
+   0,
+   0,
+   40,
+   5
+  ],
+  [
+   0,
+   0,
+   0,
+   110
+  ]
+ ],
+ "per_clip": {
+  "JumpSquat_friend_45_c0": {
+   "cls": "JumpSquat",
+   "n": 1,
+   "acc": 0.0,
+   "pred_counts": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "JumpSquat_friend_front_c0": {
+   "cls": "JumpSquat",
+   "n": 20,
+   "acc": 0.7,
+   "pred_counts": [
+    5,
+    14,
+    0,
+    1
+   ]
+  },
+  "JumpSquat_friend_side_c0": {
+   "cls": "JumpSquat",
+   "n": 14,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    14,
+    0,
+    0
+   ]
+  },
+  "JumpSquat_self_front_c0": {
+   "cls": "JumpSquat",
+   "n": 17,
+   "acc": 0.11764705882352941,
+   "pred_counts": [
+    15,
+    2,
+    0,
+    0
+   ]
+  },
+  "JumpSquat_self_front_low_c0": {
+   "cls": "JumpSquat",
+   "n": 16,
+   "acc": 0.0,
+   "pred_counts": [
+    16,
+    0,
+    0,
+    0
+   ]
+  },
+  "JumpingJack_friend_45_c0": {
+   "cls": "JumpingJack",
+   "n": 8,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    8,
+    0
+   ]
+  },
+  "JumpingJack_friend_front_c0": {
+   "cls": "JumpingJack",
+   "n": 12,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    12,
+    0
+   ]
+  },
+  "JumpingJack_friend_side_c0": {
+   "cls": "JumpingJack",
+   "n": 6,
+   "acc": 0.16666666666666666,
+   "pred_counts": [
+    0,
+    0,
+    1,
+    5
+   ]
+  },
+  "JumpingJack_self_45_c0": {
+   "cls": "JumpingJack",
+   "n": 11,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    11,
+    0
+   ]
+  },
+  "JumpingJack_self_front_c0": {
+   "cls": "JumpingJack",
+   "n": 8,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    8,
+    0
+   ]
+  },
+  "Lunge_friend_45_c0": {
+   "cls": "Lunge",
+   "n": 4,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  "Lunge_friend_45_c1": {
+   "cls": "Lunge",
+   "n": 8,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    8
+   ]
+  },
+  "Lunge_friend_45_c2": {
+   "cls": "Lunge",
+   "n": 4,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    4
+   ]
+  },
+  "Lunge_friend_front_c0": {
+   "cls": "Lunge",
+   "n": 1,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    1
+   ]
+  },
+  "Lunge_friend_front_c1": {
+   "cls": "Lunge",
+   "n": 3,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    3
+   ]
+  },
+  "Lunge_friend_front_c2": {
+   "cls": "Lunge",
+   "n": 2,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    2
+   ]
+  },
+  "Lunge_friend_front_c3": {
+   "cls": "Lunge",
+   "n": 11,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    11
+   ]
+  },
+  "Lunge_friend_side_c0": {
+   "cls": "Lunge",
+   "n": 25,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    25
+   ]
+  },
+  "Lunge_self_45_c0": {
+   "cls": "Lunge",
+   "n": 15,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    15
+   ]
+  },
+  "Lunge_self_45_c1": {
+   "cls": "Lunge",
+   "n": 6,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    6
+   ]
+  },
+  "Lunge_self_front_c0": {
+   "cls": "Lunge",
+   "n": 31,
+   "acc": 1.0,
+   "pred_counts": [
+    0,
+    0,
+    0,
+    31
+   ]
+  },
+  "Squat_friend_front_c0": {
+   "cls": "Squat",
+   "n": 3,
+   "acc": 1.0,
+   "pred_counts": [
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_friend_front_c1": {
+   "cls": "Squat",
+   "n": 30,
+   "acc": 1.0,
+   "pred_counts": [
+    30,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_friend_side_c0": {
+   "cls": "Squat",
+   "n": 3,
+   "acc": 1.0,
+   "pred_counts": [
+    3,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_friend_side_c1": {
+   "cls": "Squat",
+   "n": 1,
+   "acc": 1.0,
+   "pred_counts": [
+    1,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_self_45_c0": {
+   "cls": "Squat",
+   "n": 4,
+   "acc": 1.0,
+   "pred_counts": [
+    4,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_self_45_c1": {
+   "cls": "Squat",
+   "n": 10,
+   "acc": 1.0,
+   "pred_counts": [
+    10,
+    0,
+    0,
+    0
+   ]
+  },
+  "Squat_self_front_c0": {
+   "cls": "Squat",
+   "n": 15,
+   "acc": 1.0,
+   "pred_counts": [
+    15,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

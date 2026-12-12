@@ -1,0 +1,46 @@
+B0: test acc 68.9%  macro-F1 0.656  (447 windows, 21 clips)
+   video level: 71.4% of 21 videos  |  coverage: 21/21 videos, 238.6/243.5 s judged
+   JumpSquat_friend_45            JumpSquat    windows  25 cover  100%  window acc   0.0%  video -> Squat
+   JumpSquat_friend_front         JumpSquat    windows  22 cover   99%  window acc  36.4%  video -> JumpSquat
+   JumpSquat_friend_side          JumpSquat    windows  16 cover   96%  window acc  87.5%  video -> JumpSquat
+   JumpSquat_self_45              JumpSquat    windows  15 cover   98%  window acc   0.0%  video -> Lunge
+   JumpSquat_self_front           JumpSquat    windows  18 cover   96%  window acc   5.6%  video -> Lunge
+   JumpSquat_self_front_low       JumpSquat    windows  18 cover   99%  window acc   0.0%  video -> Lunge
+   JumpingJack_friend_45          JumpingJack  windows  10 cover  100%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_friend_front       JumpingJack  windows  13 cover   94%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_friend_side        JumpingJack  windows   8 cover   92%  window acc  25.0%  video -> Lunge
+   JumpingJack_self_45            JumpingJack  windows  12 cover   96%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_self_front         JumpingJack  windows  12 cover   95%  window acc 100.0%  video -> JumpingJack
+   Lunge_friend_45                Lunge        windows  27 cover  100%  window acc  92.6%  video -> Lunge
+   Lunge_friend_front             Lunge        windows  35 cover   98%  window acc  82.9%  video -> Lunge
+   Lunge_friend_side              Lunge        windows  27 cover   98%  window acc 100.0%  video -> Lunge
+   Lunge_self_45                  Lunge        windows  28 cover  100%  window acc 100.0%  video -> Lunge
+   Lunge_self_front               Lunge        windows  31 cover   97%  window acc  96.8%  video -> Lunge
+   Squat_friend_45                Squat        windows  25 cover   99%  window acc 100.0%  video -> Squat
+   Squat_friend_front             Squat        windows  37 cover  100%  window acc  94.6%  video -> Squat
+   Squat_friend_side              Squat        windows  31 cover   97%  window acc   0.0%  video -> JumpSquat
+   Squat_self_45                  Squat        windows  20 cover   97%  window acc 100.0%  video -> Squat
+   Squat_self_front               Squat        windows  17 cover   98%  window acc 100.0%  video -> Squat
+E7: test acc 85.1%  macro-F1 0.827  (289 windows, 28 clips)
+   video level: 71.4% of 21 videos  |  coverage: 19/21 videos, 186.0/243.5 s judged
+   JumpSquat_friend_45            JumpSquat    windows   1 cover   15%  window acc   0.0%  video -> Squat
+   JumpSquat_friend_front         JumpSquat    windows  20 cover   98%  window acc  70.0%  video -> JumpSquat
+   JumpSquat_friend_side          JumpSquat    windows  14 cover   94%  window acc 100.0%  video -> JumpSquat
+   JumpSquat_self_45              JumpSquat    windows   0 cover    0%  window acc   -  %  video -> not judged
+   JumpSquat_self_front           JumpSquat    windows  17 cover   98%  window acc  11.8%  video -> Squat
+   JumpSquat_self_front_low       JumpSquat    windows  16 cover   97%  window acc   0.0%  video -> Squat
+   JumpingJack_friend_45          JumpingJack  windows   8 cover   97%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_friend_front       JumpingJack  windows  12 cover   99%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_friend_side        JumpingJack  windows   6 cover   90%  window acc  16.7%  video -> Lunge
+   JumpingJack_self_45            JumpingJack  windows  11 cover   99%  window acc 100.0%  video -> JumpingJack
+   JumpingJack_self_front         JumpingJack  windows   8 cover   79%  window acc 100.0%  video -> JumpingJack
+   Lunge_friend_45                Lunge        windows  16 cover   88%  window acc 100.0%  video -> Lunge
+   Lunge_friend_front             Lunge        windows  17 cover   78%  window acc 100.0%  video -> Lunge
+   Lunge_friend_side              Lunge        windows  25 cover   97%  window acc 100.0%  video -> Lunge
+   Lunge_self_45                  Lunge        windows  21 cover   91%  window acc 100.0%  video -> Lunge
+   Lunge_self_front               Lunge        windows  31 cover  100%  window acc 100.0%  video -> Lunge
+   Squat_friend_45                Squat        windows   0 cover    0%  window acc   -  %  video -> not judged
+   Squat_friend_front             Squat        windows  33 cover   98%  window acc 100.0%  video -> Squat
+   Squat_friend_side              Squat        windows   4 cover   30%  window acc 100.0%  video -> Squat
+   Squat_self_45                  Squat        windows  14 cover   90%  window acc 100.0%  video -> Squat
+   Squat_self_front               Squat        windows  15 cover   96%  window acc 100.0%  video -> Squat
