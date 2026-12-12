@@ -20,3 +20,5 @@ results/unity_frames/
 data/cache/
 # self-filmed test videos (personal data, never uploaded)
 data/raw_videos_test/
+results/demo/
+data/test_keypoints_rejected/
