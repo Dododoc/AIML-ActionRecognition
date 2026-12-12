@@ -41,26 +41,36 @@ TRAIN_IDS = {os.path.splitext(f)[0] for _, _, fs in os.walk(os.path.join(ROOT, "
 # summary numbers
 # ----------------------------------------------------------------------------------------------------
 def count_reps(rec, lab, c):
-    """Estimated repetitions of class c: peaks of a height signal from the 2D landmarks over the frames
-    shown as c (same idea as the repetition-period measurement: pelvis height, wrists for jumping jacks).
-    A repetition must move by at least 15% of the body height."""
+    """Estimated repetitions when the video is class c: low points of a height signal from the 2D landmarks
+    (pelvis; wrists for jumping jacks, whose low point is arms down) over all judged frames. Counting over the
+    whole judged part (not only frames shown as c) keeps repetitions whose label flickered.
+    A repetition must move by at least 15% of the body height (shoulder-ankle) and last >= 0.4 s."""
     img = rec["image"]
     joints = [15, 16] if CLASSES[c] == "JumpingJack" else [23, 24]
     y = -np.nanmean(img[:, joints, 1], 1)                        # image y points down -> flip
     body = np.nanmedian(np.abs(np.nanmean(img[:, [11, 12], 1], 1) - np.nanmean(img[:, [27, 28], 1], 1)))
-    m = (lab == c) & np.isfinite(y)
+    m = (lab >= 0) & np.isfinite(y)
     if m.sum() < 10 or not np.isfinite(body):
         return 0
     k = max(1, int(rec["fps"] * 0.15))                           # light smoothing (~0.15 s)
     ys = np.convolve(np.where(np.isfinite(y), y, np.nanmean(y)), np.ones(k) / k, mode="same")
-    ys = np.where(m, ys, np.nan)
-    n = 0
-    for run in np.split(np.arange(len(ys)), np.flatnonzero(np.diff(m.astype(int))) + 1):
-        if not m[run[0]] or len(run) < 10:
-            continue
-        pk, _ = find_peaks(-ys[run], prominence=0.15 * body, distance=max(1, int(rec["fps"] * 0.4)))
-        n += len(pk)                                             # low points = one repetition each
-    return n
+    pk, _ = find_peaks(-ys, prominence=0.15 * body, distance=max(1, int(rec["fps"] * 0.4)))
+    return int(m[pk].sum())                                      # low points inside the judged part
+
+
+JUMP_SHARE = 0.30   # video-level rule, see decide()
+
+
+def decide(share):
+    """Video-level label. Default: the class shown for the longest time. Exception (asymmetric evidence):
+    a jump squat contains squat-like stretches (descent, low jumps), but a squat never contains a jump, so if
+    at least 30% of the judged time is JumpSquat while Squat is the longest, the video is JumpSquat.
+    Checked on the cross-validation predictions of the training videos (video level, 3 seeds):
+    longest-time 90.6 +- 2.6% -> this rule 91.7 +- 2.9% (20%: 89.6, 40%: 90.6)."""
+    top = int(share.argmax())
+    if CLASSES[top] == "Squat" and share[CLASSES.index("JumpSquat")] >= JUMP_SHARE:
+        return CLASSES.index("JumpSquat"), True
+    return top, False
 
 
 def summary(rec, fp, lab):
@@ -71,9 +81,9 @@ def summary(rec, fp, lab):
     if not judged.any():
         return res
     share = np.bincount(lab[judged], minlength=len(CLASSES)) / judged.sum()
-    top = int(share.argmax())
-    res.update(share=share, top=top, conf=float(np.nanmean(fp[lab == top, top])),
-               reps={c: count_reps(rec, lab, c) for c in range(len(CLASSES)) if share[c] > 0.05})
+    top, by_rule = decide(share)
+    res.update(share=share, top=top, by_rule=by_rule, conf=float(np.nanmean(fp[lab == top, top])),
+               reps={top: count_reps(rec, lab, top)})
     return res
 
 
@@ -98,8 +108,10 @@ def summary_html(s, model_id):
     else:
         top = CLASSES[s["top"]]
         reps = s["reps"].get(s["top"], 0)
-        cards = (card.format("최종 판정", COLORS[s["top"]], top, KO[top])
-                 + card.format("평균 확신도", C_TEXT, f"{s['conf']*100:.0f}%", "판정 구간에서 이 동작의 확률")
+        sub = (f"점프 구간 {s['share'][1]*100:.0f}% ≥ {JUMP_SHARE*100:.0f}% (스쿼트엔 점프가 없음)"
+               if s.get("by_rule") else KO[top])
+        cards = (card.format("최종 판정", COLORS[s["top"]], top, sub)
+                 + card.format("평균 확신도", C_TEXT, f"{s['conf']*100:.0f}%", "이 동작으로 표시된 구간의 평균 확률")
                  + card.format("반복 횟수 (추정)", C_TEXT, f"{reps}회", "골반 높이 (팔벌려뛰기: 손목)")
                  + card.format("판정된 구간", C_TEXT, f"{s['judged']*100:.0f}%",
                                f"영상 {s['n']/s['fps']:.1f}초 중 {s['judged']*s['n']/s['fps']:.1f}초"))
