@@ -20,10 +20,11 @@ from PIL import Image, ImageDraw, ImageFont
 
 sys.stdout.reconfigure(encoding="utf-8")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+from utils.fonts import truetype  # noqa: E402
 VID = os.path.join(ROOT, "results", "videos")
 OUT_DIR = os.path.join(ROOT, "results", "demo")
 W, H, FPS = 1280, 720, 30
-FONT, FONT_B = "C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/malgunbd.ttf"
 OK, BAD, GREY = (120, 220, 140), (240, 96, 84), (200, 205, 212)
 
 
@@ -32,7 +33,7 @@ SS = 3   # text is drawn 3x larger and scaled down: PIL breaks some Hangul glyph
 
 
 def font(size, bold=False):
-    return ImageFont.truetype(FONT_B if bold else FONT, size * SS)
+    return truetype(size * SS, bold)
 
 
 def card(lines, seconds):

@@ -21,8 +21,13 @@ for f in ["C:/Windows/Fonts/malgun.ttf", "C:/Windows/Fonts/malgunbd.ttf"]:
     if os.path.exists(f):
         font_manager.fontManager.addfont(f)
 
+# Korean-capable font of this OS (Windows / macOS / Linux); DejaVu Sans if none is installed
+_installed = {f.name for f in font_manager.fontManager.ttflist}
+_family = next((n for n in ["Malgun Gothic", "AppleGothic", "Apple SD Gothic Neo", "Noto Sans CJK KR", "NanumGothic"]
+                if n in _installed), "DejaVu Sans")
+
 plt.rcParams.update({
-    "font.family": "Malgun Gothic",
+    "font.family": _family,
     "axes.unicode_minus": False,
     "mathtext.fontset": "dejavusans",
     "font.size": 10,

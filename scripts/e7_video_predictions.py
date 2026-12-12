@@ -33,6 +33,7 @@ from e6_prediction_unit import smooth_probs  # noqa: E402
 from utils import motion_pp as pp  # noqa: E402
 from utils.exp_core import OUT_DIR, _windows, predict_proba  # noqa: E402
 from utils.exp_data import CLASSES, _clips_from_file  # noqa: E402
+from utils.fonts import truetype  # noqa: E402
 from utils.plot_style import plt, C_TEXT  # noqa: E402
 
 VID_DIR = os.path.join(ROOT, "results", "videos")
@@ -41,8 +42,6 @@ SRC = {"train": (os.path.join(ROOT, "data", "raw_keypoints"), os.path.join(ROOT,
 COLORS = ["#006CB8", "#F08A24", "#2E9E5B", "#B0418F"]          # Squat, JumpSquat, JumpingJack, Lunge
 NONE_COLOR = "#D5DAE0"
 K_SMOOTH = 3
-FONT = "C:/Windows/Fonts/malgun.ttf"
-FONT_B = "C:/Windows/Fonts/malgunbd.ttf"
 BONES = [(11, 12), (11, 13), (13, 15), (12, 14), (14, 16), (11, 23), (12, 24), (23, 24), (23, 25), (25, 27),
          (27, 31), (24, 26), (26, 28), (28, 32), (27, 29), (28, 30), (0, 11), (0, 12)]
 
@@ -235,8 +234,8 @@ def render_overlay(vpath, fp, rec, gt, out, progress=None):
         frame = frame[: frame.shape[0] // 2 * 2, : frame.shape[1] // 2 * 2]   # even size for H.264
         if writer is None:
             h = frame.shape[0]
-            font_b = ImageFont.truetype(FONT_B, max(16, h // 14))
-            font_s = ImageFont.truetype(FONT, max(11, h // 32))
+            font_b = truetype(max(16, h // 14), bold=True)
+            font_s = truetype(max(11, h // 32))
             writer = imageio.get_writer(out, fps=fps, codec="libx264", quality=7, macro_block_size=2)
         fi = min(t, len(fp) - 1)
         img_lm = rec["image"][fi] if fi < len(rec["image"]) else None
