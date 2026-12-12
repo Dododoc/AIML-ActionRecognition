@@ -9,6 +9,8 @@ predictions of scripts/e5_test_eval.py and the E7 cross-validation predictions).
  2. JumpSquat accuracy by jump height (highest point of the lowest foot in the window): CV vs test
  3. accuracy by camera view (front / 45 deg / side, from the test file names)
  4. side-view jumping jack: how wide the arms/legs open sideways in the 3D keypoints, by view
+ 5. uncertainty: 95% bootstrap intervals, resampling the 21 test VIDEOS (windows of one video are not
+    independent, so videos are the unit)
 Writes results/test/analysis.json and analysis.png.
 """
 import glob
@@ -156,6 +158,34 @@ def main():
     print("4. JumpingJack sideways opening (median range within a window)")
     for k, r in jj.items():
         print(f"     {k:14s} n={r['n']:3d}  wrists {r['wrist_cm']:5.1f} cm  ankles {r['ankle_cm']:5.1f} cm")
+
+    # 5. bootstrap over videos -----------------------------------------------------------------------
+    rng = np.random.default_rng(0)
+    vids = sorted(fb)
+    def per_video(w, p):                       # video -> (correct windows, windows)
+        ok = p["probs"].argmax(1) == p["y"]
+        return {v: (int(ok[w["video"] == v].sum()), int((w["video"] == v).sum())) for v in vids}
+    cb, ce = per_video(wb, pb), per_video(we, pe)
+    fr = {v: (int(((fb[v][0] == fb[v][1]) & (fb[v][0] >= 0) & (fe[v][0] >= 0)).sum()),
+              int(((fe[v][0] == fe[v][1]) & (fb[v][0] >= 0) & (fe[v][0] >= 0)).sum()),
+              int(((fb[v][0] >= 0) & (fe[v][0] >= 0)).sum())) for v in vids}
+    stats = {"B0 window acc": [], "E7 window acc": [], "E7 - B0 (own windows)": [], "E7 - B0 (same frames)": []}
+    for _ in range(10000):
+        pick = rng.choice(len(vids), len(vids))
+        sv = [vids[i] for i in pick]
+        nb, ne = sum(cb[v][1] for v in sv), sum(ce[v][1] for v in sv)
+        nf = sum(fr[v][2] for v in sv)
+        if not (nb and ne and nf):
+            continue
+        ab, ae = sum(cb[v][0] for v in sv) / nb, sum(ce[v][0] for v in sv) / ne
+        stats["B0 window acc"].append(ab); stats["E7 window acc"].append(ae)
+        stats["E7 - B0 (own windows)"].append(ae - ab)
+        stats["E7 - B0 (same frames)"].append((sum(fr[v][1] for v in sv) - sum(fr[v][0] for v in sv)) / nf)
+    res["bootstrap_95"] = {k: [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))] for k, v in stats.items()}
+    res["bootstrap_95"]["P(E7 > B0, same frames)"] = float(np.mean(np.array(stats["E7 - B0 (same frames)"]) > 0))
+    print("5. 95% bootstrap intervals over the 21 test videos (10,000 resamples)")
+    for k, v in res["bootstrap_95"].items():
+        print(f"     {k:26s} " + (f"{v[0]*100:5.1f} .. {v[1]*100:5.1f} %p" if isinstance(v, list) else f"{v*100:.1f}%"))
 
     with open(os.path.join(TEST_DIR, "analysis.json"), "w", encoding="utf-8") as fh:
         json.dump(res, fh, indent=1, ensure_ascii=False)

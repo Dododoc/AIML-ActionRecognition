@@ -22,3 +22,7 @@ data/cache/
 data/raw_videos_test/
 results/demo/
 data/test_keypoints_rejected/
+# outputs of the provided baseline path (p2 -> p3), rebuilt by running them
+data/dataset/
+checkpoints/best_mlp.pth
+results/logs/app.log
