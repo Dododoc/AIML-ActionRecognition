@@ -8,6 +8,7 @@
   "align": "facing",
   "feat": "xyz",
   "model": "mlp",
+  "aug": [],
   "epochs": 30,
   "lr": 0.001,
   "batch": 16,
@@ -21,6 +22,7 @@
  "n_windows": 695,
  "n_clips": 42,
  "n_videos": 32,
+ "n_aug_windows": 0,
  "windows_per_class": {
   "Squat": 161,
   "JumpSquat": 181,
@@ -37,6 +39,7 @@
   30,
   99
  ],
+ "n_params": 388804,
  "acc_mean": 0.7597122302158273,
  "acc_std": 0.04501244395836958,
  "macro_f1_mean": 0.7608677847766036,
@@ -384,5 +387,5 @@
   0.7455617668292566,
   0.7703862619709807
  ],
- "seconds": 226.3
+ "seconds": 106.7
 }

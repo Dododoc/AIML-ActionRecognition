@@ -8,6 +8,7 @@
   "align": "facing",
   "feat": "xyz",
   "model": "cnn",
+  "aug": [],
   "epochs": 30,
   "lr": 0.001,
   "batch": 16,
@@ -21,6 +22,7 @@
  "n_windows": 695,
  "n_clips": 42,
  "n_videos": 32,
+ "n_aug_windows": 0,
  "windows_per_class": {
   "Squat": 161,
   "JumpSquat": 181,
@@ -385,5 +387,5 @@
   0.7451003310455107,
   0.738220301685093
  ],
- "seconds": 291.3
+ "seconds": 215.1
 }

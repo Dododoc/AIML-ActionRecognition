@@ -1,0 +1,90 @@
+
+=== B0: 베이스라인: 제공 코드 그대로 (p2 윈도우 30프레임·stride 15·99차원, p3 ActionMLP). num_classes만 4로 수정
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.0, "align": "none", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  67.1  macro-F1 0.674
+  seed 43: acc  69.0  macro-F1 0.692
+  seed 44: acc  68.3  macro-F1 0.684
+--> B0: acc 68.1 ± 0.8  macro-F1 0.683 ± 0.007  train acc 99.6  (905 windows, 160.5 s)
+    per-class F1: Squat 0.74  JumpSquat 0.62  JumpingJack 0.76  Lunge 0.61
+    on moving windows (812): acc 71.1 ± 0.6  macro-F1 0.714
+
+=== E1: 윈도우마다 골반 좌우 축이 +x를 향하도록 수직축 회전 (몸 방향 정규화)
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.0, "align": "facing", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  69.1  macro-F1 0.687
+  seed 43: acc  74.0  macro-F1 0.740
+  seed 44: acc  67.6  macro-F1 0.673
+--> E1: acc 70.2 ± 2.7  macro-F1 0.700 ± 0.029  train acc 98.6  (905 windows, 159.0 s)
+    per-class F1: Squat 0.71  JumpSquat 0.64  JumpingJack 0.74  Lunge 0.71
+    on moving windows (812): acc 73.3 ± 2.6  macro-F1 0.730
+
+=== E2: 라벨 규칙 추가: 몸 관절 평균 속도 0.1 m/s 미만 윈도우는 '정지'로 보고 학습·평가에서 제외 (기준값은 속도 분포의 하위 10%이고, 기준 위·아래 윈도우를 영상으로 확인함). 비교는 모든 실험을 같은 '움직이는 윈도우' 집합에서 측정
+    {"prep": "raw", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  73.2  macro-F1 0.724
+  seed 43: acc  75.6  macro-F1 0.751
+  seed 44: acc  76.4  macro-F1 0.761
+--> E2: acc 75.0 ± 1.4  macro-F1 0.745 ± 0.016  train acc 99.0  (812 windows, 144.4 s)
+    per-class F1: Squat 0.72  JumpSquat 0.67  JumpingJack 0.81  Lunge 0.78
+    on moving windows (812): acc 75.0 ± 1.4  macro-F1 0.745
+
+=== E3: 입력을 과제 3 후처리 결과로 교체 (접촉 기반 루트 복원으로 바닥 기준 몸 높이 포함, 30 fps 통일)
+    {"prep": "ours", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  79.7  macro-F1 0.798
+  seed 43: acc  69.6  macro-F1 0.700
+  seed 44: acc  78.6  macro-F1 0.785
+--> E3: acc 76.0 ± 4.5  macro-F1 0.761 ± 0.044  train acc 98.4  (695 windows, 106.7 s)
+    per-class F1: Squat 0.79  JumpSquat 0.71  JumpingJack 0.82  Lunge 0.72
+    on moving windows (695): acc 76.0 ± 4.5  macro-F1 0.761
+
+=== E3c: 대조 실험: E3와 같은 후처리지만 매 프레임 골반 중심으로 되돌림 (높이 정보만 제거)
+    {"prep": "ours_local", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  76.1  macro-F1 0.763
+  seed 43: acc  66.8  macro-F1 0.667
+  seed 44: acc  72.7  macro-F1 0.726
+--> E3c: acc 71.8 ± 3.9  macro-F1 0.719 ± 0.040  train acc 99.2  (695 windows, 96.4 s)
+    per-class F1: Squat 0.74  JumpSquat 0.63  JumpingJack 0.78  Lunge 0.72
+    on moving windows (695): acc 71.8 ± 3.9  macro-F1 0.719
+
+=== E4: 윈도우 길이 30 → 60프레임 (2.0 s). JumpSquat 반복의 89%, JumpingJack의 95%가 한 윈도우에 들어가고 중앙값 기준 Lunge 반복의 약 60%, Squat 반복의 약 절반을 담는 길이. stride 15는 그대로
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "mlp", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  75.2  macro-F1 0.754
+  seed 43: acc  67.7  macro-F1 0.680
+  seed 44: acc  71.4  macro-F1 0.716
+--> E4: acc 71.4 ± 3.0  macro-F1 0.716 ± 0.030  train acc 99.3  (644 windows, 192.5 s)
+    per-class F1: Squat 0.73  JumpSquat 0.67  JumpingJack 0.82  Lunge 0.64
+    on moving windows (644): acc 71.4 ± 3.0  macro-F1 0.716
+
+=== E5: 모델 MLP → 1D-CNN (시간축 합성곱 3층, 커널 5프레임, 채널 64, 시간 평균 풀링, dropout 0.3). 파라미터 76.9만 → 7.3만 개, 윈도우 길이와 무관
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  85.6  macro-F1 0.854
+  seed 43: acc  70.2  macro-F1 0.711
+  seed 44: acc  85.1  macro-F1 0.850
+--> E5: acc 80.3 ± 7.1  macro-F1 0.805 ± 0.067  train acc 99.2  (644 windows, 306.9 s)
+    per-class F1: Squat 0.81  JumpSquat 0.70  JumpingJack 0.88  Lunge 0.83
+    on moving windows (644): acc 80.3 ± 7.1  macro-F1 0.805
+
+=== E5c: 대조 실험: E5와 같은 1D-CNN을 30프레임(1.0 s) 윈도우로
+    {"prep": "ours", "seq_len": 30, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "aug": [], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  70.2  macro-F1 0.705
+  seed 43: acc  73.5  macro-F1 0.739
+  seed 44: acc  75.3  macro-F1 0.751
+--> E5c: acc 73.0 ± 2.1  macro-F1 0.732 ± 0.020  train acc 97.0  (695 windows, 215.1 s)
+    per-class F1: Squat 0.72  JumpSquat 0.66  JumpingJack 0.78  Lunge 0.76
+    on moving windows (695): acc 73.0 ± 2.1  macro-F1 0.732
+
+=== E6: 학습 fold에만 데이터 증강 추가: 좌우 반전(x → −x, 좌우 관절 교환), 재생 속도 ×1.25, ×0.8. 학습 윈도우 약 4배. 평가는 원본 윈도우만
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz", "model": "cnn", "aug": ["mirror", "fast", "slow"], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  84.5  macro-F1 0.843
+  seed 43: acc  80.6  macro-F1 0.805
+  seed 44: acc  84.2  macro-F1 0.841
+--> E6: acc 83.1 ± 1.8  macro-F1 0.830 ± 0.017  train acc 100.0  (644 windows, 981.9 s)
+    per-class F1: Squat 0.79  JumpSquat 0.76  JumpingJack 0.87  Lunge 0.90
+    on moving windows (644): acc 83.1 ± 1.8  macro-F1 0.830
+
+=== E7: 입력 피처: 관절 위치 99 → 위치 99 + 속도 99 (m/s, 프레임 차분 × 30) = 198차원
+    {"prep": "ours", "seq_len": 60, "stride": 15, "min_speed": 0.1, "align": "facing", "feat": "xyz_vel", "model": "cnn", "aug": ["mirror", "fast", "slow"], "epochs": 30, "lr": 0.001, "batch": 16, "folds": 5, "seeds": [42, 43, 44]}
+  seed 42: acc  87.6  macro-F1 0.875
+  seed 43: acc  86.6  macro-F1 0.867
+  seed 44: acc  89.3  macro-F1 0.891
+--> E7: acc 87.8 ± 1.1  macro-F1 0.878 ± 0.010  train acc 100.0  (644 windows, 1097.7 s)
+    per-class F1: Squat 0.83  JumpSquat 0.79  JumpingJack 0.96  Lunge 0.94
+    on moving windows (644): acc 87.8 ± 1.1  macro-F1 0.878
