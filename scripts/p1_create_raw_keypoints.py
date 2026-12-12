@@ -117,7 +117,8 @@ def main():
     args = sys.argv[1:]
     test = "--test" in args
     video_dir, key_dir = (TEST_VIDEO_DIR, RAW_TEST_DIR) if test else (RAW_VIDEO_DIR, RAW_KEYPOINT_DIR)
-    class_dirs = sorted(d for d in glob.glob(os.path.join(video_dir, "*")) if os.path.isdir(d))
+    class_dirs = sorted(d for d in glob.glob(os.path.join(video_dir, "*"))   # "_..." = archive folders
+                        if os.path.isdir(d) and not os.path.basename(d).startswith("_"))
     only = set(a for a in args if not a.startswith("--"))   # optional: ... p1_create_raw_keypoints.py Squat Lunge
     for cdir in class_dirs:
         cname = os.path.basename(cdir)

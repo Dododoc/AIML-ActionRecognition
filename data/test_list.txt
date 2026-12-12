@@ -1,0 +1,39 @@
+# Independent test set: self-filmed, used for neither training nor validation, evaluated once.
+# Videos are NOT in the repository (personal data); keypoints are in data/test_keypoints/<class>/.
+# People: the author ("self") and one friend ("friend", consent given, incl. appearing in the demo video); neither appears in any training video.
+# Place: one indoor room, not in any training video. self (S1, S3) and friend (S2) were filmed from different
+#        camera positions, so the background differs. (Limitation: one room only.)
+# Sessions (2026-12-12, Windows Camera app, 1920x1080 ~29 fps, fixed camera):
+#   S1 20:49-20:52 self   S2 21:16-21:25 friend   S3 21:32 self (re-takes, one long video cut into 3 clips)
+# Labels were assigned by watching the videos (not by the model) and checked with keypoints (foot height).
+# Label rules: Squat = feet stay on the floor, JumpSquat = both feet leave the floor,
+#              JumpingJack = arms and legs open together, Lunge = step forward and back, alternating.
+# class, file, person, view, session, note
+Squat, Squat_self_front.mp4, self, front, S1, arms forward
+Squat, Squat_self_45.mp4, self, 45deg, S1, arms forward
+Squat, Squat_friend_front.mp4, friend, front, S2,
+Squat, Squat_friend_45.mp4, friend, 45deg, S2,
+Squat, Squat_friend_side.mp4, friend, side, S2,
+JumpSquat, JumpSquat_self_front.mp4, self, front, S1, arms crossed on chest
+JumpSquat, JumpSquat_self_45.mp4, self, 45deg, S3, cut 9.8-18.2 s from the S3 video
+JumpSquat, JumpSquat_self_front_low.mp4, self, front, S1, deliberately low jumps (known weak case, failure analysis)
+JumpSquat, JumpSquat_friend_front.mp4, friend, front, S2,
+JumpSquat, JumpSquat_friend_45.mp4, friend, 45deg, S2,
+JumpSquat, JumpSquat_friend_side.mp4, friend, side, S2,
+JumpingJack, JumpingJack_self_front.mp4, self, front, S1,
+JumpingJack, JumpingJack_self_45.mp4, self, 45deg, S3, cut 22.4-29.4 s from the S3 video
+JumpingJack, JumpingJack_friend_front.mp4, friend, front, S2,
+JumpingJack, JumpingJack_friend_45.mp4, friend, 45deg, S2,
+JumpingJack, JumpingJack_friend_side.mp4, friend, side, S2,
+Lunge, Lunge_self_front.mp4, self, front, S3, cut 32.4-49.4 s from the S3 video
+Lunge, Lunge_self_45.mp4, self, 45deg, S1, forward lunge, alternating legs
+Lunge, Lunge_friend_front.mp4, friend, front, S2,
+Lunge, Lunge_friend_45.mp4, friend, 45deg, S2,
+Lunge, Lunge_friend_side.mp4, friend, side, S2,
+#
+# Replaced before any model evaluation (keypoint quality check only, no model output seen):
+#   JumpSquat_self_45, JumpingJack_self_45, Lunge_self_front from S1 - feet left the bottom of the frame
+#   (15% / 66% / 32% of frames), so the full-body rule of the post-processing left 0 / 0 / 2.4 s usable.
+#   Re-filmed in S3. Old takes: data/raw_videos_test/_rejected/, data/test_keypoints_rejected/.
+# Excluded: the jump-squat clip uploaded to the demo app on 2026-12-12 (the app's video-level rule was
+#   changed after seeing it, see docs/FINAL_PLAN.md section 9).
