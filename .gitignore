@@ -26,3 +26,7 @@ data/test_keypoints_rejected/
 data/dataset/
 checkpoints/best_mlp.pth
 results/logs/app.log
+# screenshots of the self-filmed test videos (faces) and the report files that contain them
+results/report/frames/
+report/FinalReport_*
+report/_render/

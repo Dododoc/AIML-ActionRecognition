@@ -15,6 +15,7 @@ done
 $PY scripts/e6_prediction_unit.py E7          # E8: window / 3 windows / whole clip
 $PY scripts/e3_experiment_table.py            # -> docs/EXPERIMENT_LOG.md
 $PY scripts/e7_video_predictions.py timeline E7
+$PY scripts/e0_split_check.py                 # why the split is by video: window split 94% vs video split 68%
 
 # 2. final models: trained on all training videos (seed 42)
 $PY scripts/e4_train_final.py B0              # provided baseline  -> checkpoints/B0.pth
@@ -24,3 +25,6 @@ $PY scripts/e4_train_final.py E7              # final model        -> checkpoint
 $PY scripts/e5_test_eval.py B0 E7             # -> results/test/<ID>.json, .png
 $PY scripts/e8_test_analysis.py               # failure analysis   -> results/test/analysis.json, .png
 $PY scripts/e7_video_predictions.py test-timeline E7
+
+# 4. figures of the report (drawn from the saved results)
+$PY scripts/r1_report_figures.py              # -> results/report/*.png

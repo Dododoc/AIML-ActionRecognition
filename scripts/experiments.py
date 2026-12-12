@@ -137,7 +137,7 @@ EXPERIMENTS = {
                        "JumpSquat +0.03, JumpingJack +0.09, Lunge +0.04). Squat→JumpSquat 16 → 7%: 가짜 점프로 "
                        "틀리던 Squat 영상 hOzIP_sDfU0 22 → 78%. 그러나 겨냥한 JumpSquat→Squat은 21 → 26%로 오히려 "
                        "늘어남: 낮게 뛰는 두 영상(dkS9j0GJw5E 11.3 cm 18.5%, flBodwEKe30 9.9 cm 0%)이 그대로 틀리고, "
-                       "발 높이 10 cm 미만 JumpSquat 윈도우 정답률 13%. → 최종 모델로 채택. 남은 실패(낮은 점프)는 "
+                       "발 높이 10 cm 미만 JumpSquat 윈도우 정답률 12% (n=25). → 최종 모델로 채택. 남은 실패(낮은 점프)는 "
                        "분석 절에서 해결하지 못한 실패로 다룸",
     ),
 }

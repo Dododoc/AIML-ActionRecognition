@@ -59,6 +59,8 @@ python scripts/e5_test_eval.py B0 E7    # 직접 촬영한 테스트 영상 21�
   **옆에서 찍은 JumpingJack을 Lunge로 판정** (학습 윈도우 중 옆모습 비율: JumpingJack 9.6%, Lunge 58.6%).
 - 혼동 행렬: `results/test/E7.png`, 실패 분석 그림: `results/test/analysis.png`, 시간별 예측: `results/test/E7_timeline_test.png`
 
+- 분할은 영상 단위입니다. 같은 베이스라인을 윈도우 단위로 섞어 나누면 94.1%, 영상 단위로는 68.1%가 나옵니다 (`scripts/e0_split_check.py`).
+
 실험 과정(진단 → 변경 1개 → 결과 → 해석)은 `docs/EXPERIMENT_LOG.md`, 테스트 결과와 실패 분석은 `docs/TEST_RESULTS.md` 에 있습니다.
 
 | 실험 | 바꾼 것 1개 | 교차검증 정확도 |
@@ -96,6 +98,7 @@ bash run_all.sh
 | 5 | `scripts/e4_train_final.py B0`, `E7` | 전체 학습 영상으로 최종 학습 | `checkpoints/<ID>.pth` |
 | 6 | `scripts/e5_test_eval.py B0 E7` | 테스트 평가 | `results/test/<ID>.json`, `.png` |
 | 7 | `scripts/e8_test_analysis.py` | 실패 분석, 신뢰구간 | `results/test/analysis.json`, `.png` |
+| 8 | `scripts/e0_split_check.py`, `scripts/r1_report_figures.py` | 영상 단위 분할의 근거, 보고서 그림 | `split_check.json`, `results/report/*.png` |
 
 같은 코드에서는 결과가 소수점까지 재현됩니다 (seed 고정, CPU). 후처리(`utils/motion_pp.py`)는 데이터를 읽을 때 자동으로
 적용되고 `data/cache/` 에 저장됩니다.
@@ -131,6 +134,7 @@ checkpoints/                B0.pth, E7.pth
 data/                       키포인트, 영상 목록
 results/                    실험·테스트 결과 (JSON, 그림)
 docs/                       실험 기록, 테스트 결과, 계획, 과제 3 README
+report/                     보고서를 만드는 코드 (build_final_report.py). 보고서 PDF는 E-class에 제출
 ```
 
 과제 3(3D 모션 후처리)의 설명은 `docs/ASSIGNMENT3.md`, 제출 시점의 코드는 태그 `assignment3` 입니다.

@@ -81,7 +81,7 @@ def main(exp_id="E7"):
     ax.set_xlabel("예측에 쓰는 시간 (s)"); ax.set_ylabel("정확도 (%)"); ax2.set_ylabel("인접 윈도우 라벨 변경 (%)")
     ax2.grid(False)
     ax.axvline(r[1]["span_s"], color="#9AA5B1", lw=1, ls=":")
-    fig.legend(loc="lower right", fontsize=8, bbox_to_anchor=(0.86, 0.22))
+    fig.legend(loc="upper center", fontsize=8, ncol=2, bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout(); fig.savefig(os.path.join(OUT_DIR, "E8_prediction_unit.png"), dpi=200); plt.close(fig)
 
 
