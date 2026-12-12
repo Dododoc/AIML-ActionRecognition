@@ -93,7 +93,7 @@ def model_predictions(exp_id, npz_path):
     model = build_model(cfg["model"], *ck["input_shape"], len(ck["classes"]))
     model.load_state_dict(ck["state_dict"]); model.eval()
     w = _windows(_clips_from_file(npz_path, cfg["prep"]), cfg)
-    probs = predict_proba(model, w["F"]) if len(w["y"]) else np.zeros((0, len(CLASSES)))
+    probs = predict_proba(model, w["F"]) if len(w["y"]) else np.zeros((0, len(CLASSES)), np.float32)
     return cfg, dict(probs=probs, y=w["y"], video=w["video"], clip=w["clip"], start=w["start"])
 
 
@@ -148,7 +148,7 @@ def timeline(exp_id, split):
             col = NONE_COLOR if lab[a] < 0 else COLORS[int(lab[a])]
             ax.add_patch(plt.Rectangle((t[a], yy - 0.35), t[b] - t[a], 0.7, color=col, lw=0))
         txt = "-" if np.isnan(acc) else f"{acc*100:.0f}%"
-        ax.text(-2.5, yy, f"{name[:22]}  {txt}", ha="right", va="center", fontsize=7,
+        ax.text(-2.5, yy, f"{name[:30]}  {txt}", ha="right", va="center", fontsize=7,
                 color="#C0392B" if not np.isnan(acc) and acc < 0.7 else C_TEXT)
     tmax = max(len(r[2]) / r[3] for r in rows)
     ax.set_xlim(-2.4, tmax + 0.5); ax.set_ylim(-0.7, len(rows) - 0.3)

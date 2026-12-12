@@ -127,7 +127,7 @@ def make_windows(clips, seq_len=30, stride=15):
             X.append(m[s:s + seq_len])
             y.append(c["y"]); video.append(c["video"]); clip.append(c["clip"]); start.append(s)
             fps.append(c["fps"])
-    X = np.asarray(X, np.float32)
+    X = np.asarray(X, np.float32).reshape(-1, seq_len, 33, 3)     # keeps its shape when there is no window
     fps = np.asarray(fps, np.float32)
     return dict(X=X, y=np.asarray(y, np.int64), video=np.asarray(video), clip=np.asarray(clip),
                 start=np.asarray(start), fps=fps, speed=body_speed(X, fps))
@@ -167,7 +167,7 @@ ALIGN = {"none": lambda W: W, "facing": align_facing}
 # ----------------------------------------------------------------------------
 def feat_xyz(W):
     """Provided input: 33 joints x (x, y, z) = 99 numbers per frame."""
-    return W.reshape(len(W), W.shape[1], -1)
+    return W.reshape(len(W), W.shape[1], 99)
 
 
 def feat_xyz_vel(W, fps=30.0):
