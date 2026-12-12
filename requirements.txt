@@ -18,3 +18,4 @@ imageio==2.38.0
 imageio-ffmpeg==0.8.1
 # optional: 3D viewer (utils/viser_test.py, scripts/a6_viser_snapshot.py)
 viser==1.1.1
+gradio==6.33.0          # demo app (app.py)

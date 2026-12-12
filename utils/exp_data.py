@@ -29,7 +29,9 @@ CACHE_VERSION = 1
 def _clips_from_file(path, prep):
     cls = os.path.basename(os.path.dirname(path))
     video = os.path.basename(path)[:-4]
-    base = dict(cls=cls, y=CLASSES.index(cls), video=video)
+    if cls not in CLASSES:          # a file outside the class folders (e.g. a video uploaded to the demo app)
+        cls = None
+    base = dict(cls=cls, y=CLASSES.index(cls) if cls else -1, video=video)
     if prep == "raw":
         seq, _ = pp.provided_raw_sequence(path)
         z = np.load(path, allow_pickle=True)
