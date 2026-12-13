@@ -30,3 +30,5 @@ results/logs/app.log
 results/report/frames/
 report/FinalReport_*
 report/_render/
+# rendering logs of the overlay videos (local tracebacks, not results)
+results/logs/videos_*.log
