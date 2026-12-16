@@ -52,7 +52,10 @@ sec = {1: [s01], 2: [s02], 3: [s03], 4: [s04]}
 for k, n in ((1, 4), (2, 9), (3, 5), (4, 2)):
     src = sec[k][0]
     sec[k] += [clone_header(prs, src) for _ in range(n - 1)]
-reorder(prs, [cover, contents] + sec[1] + sec[2] + sec[3] + sec[4] + [end])
+# The template's closing slide is left out: the limit is "max 20 slides from page 3", so the PDF ends on content slide 20.
+end_rid = next(el.rId for el in prs.slides._sldIdLst if prs.part.related_part(el.rId) is end.part)
+reorder(prs, [cover, contents] + sec[1] + sec[2] + sec[3] + sec[4])
+prs.part.drop_rel(end_rid)
 S = sec[1] + sec[2] + sec[3] + sec[4]            # the 20 content slides
 X0, W0 = 0.5, 12.33
 
@@ -645,13 +648,17 @@ ck = ["클래스 3개 이상 (4개), 클래스별 서로 다른 영상 5개 이�
       "모든 실험에 진단 → 변경 1개 → 결과 → 해석",
       "README 4개 항목과 requirements.txt, 상대 경로",
       "레포에 영상 없음, 제출 시 Public",
-      "보고서는 템플릿으로 작성해 PDF로, 데모 MP4는 E-class에"]
-card(s, 6.85, 1.98, 5.98, 3.2, "제출 체크리스트 (Final Guide)", [[Bl("✓  "), N(c)] for c in ck], size=10.2, bullet=False,
-     space_after=4.5)
-card(s, 6.85, 5.32, 5.98, 1.88, "데모 영상 (E-class 제출, 66초)", [
-    [N("모두 처음 보는 테스트 영상. 4개 클래스 각 1개 → 실패 3개 (낮은 점프, 옆모습 JumpingJack, 판정 안 함)")],
-    [N("프레임마다 예측 라벨·확신도·확률 막대를 표시")],
-    [N("만드는 코드: scripts/e7_video_predictions.py, e9_make_demo.py (영상은 레포에 올리지 않음)")]], size=10.2, fill=CARD2)
+      "보고서는 템플릿으로 작성해 PDF로 (내용 20장), 데모 MP4는 E-class에",
+      "데모 66초: 처음 보는 테스트 영상만, 4개 클래스 각 1개 + 실패 3개, 라벨·확신도 표시",
+      "데모를 만드는 코드: scripts/e7_video_predictions.py, e9_make_demo.py"]
+card(s, 6.85, 1.98, 5.98, 3.0, "제출 체크리스트 (Final Guide)", [[Bl("✓  "), N(c)] for c in ck], size=10.2, bullet=False,
+     space_after=3.5)
+card(s, 6.85, 5.12, 5.98, 2.08, "계획서(과제 4)에서 달라진 것과 이유", [
+    [B("윈도우 30 → 60프레임: "), N("1초 윈도우가 반복 1회보다 짧았다 (E4, E5)")],
+    [B("테스트 영상 클래스당 2개 이상 → 5~6개: "), N("최소 요건(클래스당 5개)을 테스트에도 맞추고 정면·45°·옆을 나눠 보려고")],
+    [B("촬영: "), N("스마트폰 → PC 카메라, 친구 1~2명 → 1명. 고정 카메라·전신 조건은 계획대로")],
+    [B("기준 숫자: "), N("계획서의 기본 MLP 64.5%는 과제 3 후처리 입력으로 잰 값. 보고서의 B0 68.1%는 제공 코드 그대로")]],
+     size=10.0, fill=CARD2)
 
 prs.save(OUT)
 print("saved", OUT, "content slides:", len(S))
